@@ -201,7 +201,7 @@ Cuando la estructura esté en `main`, cada uno crea su rama (comandos en la secc
 
 ### Del 13 al 17 de diciembre · H3 · presentación
 
-- **Diapositivas:** las arman Alfredo y Luigi (sección 13).
+- **Diapositivas:** cada uno hace las de su parte (sección 13), y Alfredo y Luigi las arman.
 - **Luigi y Andrés:** escriben el guion, y Andrés cronometra un ensayo completo.
 - **Todos:** repasan su algoritmo y su parte del código (sección 14).
 - **Jueves 17:** la presentación (sección 13).
@@ -252,7 +252,7 @@ Cada uno trabaja **solo en sus archivos** (la tabla de dueños está en la secci
 - `main.cpp`, junto con Luigi.
 - `test_metricas`.
 - La sección «Guía de uso» del manual.
-- Las diapositivas: las arma con Luigi.
+- Las diapositivas: las arma con Luigi, con las que le pasa cada uno.
 - Además, copresenta la demo.
 
 **Paso a paso:**
@@ -302,6 +302,7 @@ Cada uno trabaja **solo en sus archivos** (la tabla de dueños está en la secci
 4. Del 10 al 12 de diciembre:
    - El informe de verificación.
    - «Ejemplos prácticos»: los conjuntos 1 y 3, explicados y con capturas.
+5. Del 13 al 17 de diciembre, sus diapositivas: Round Robin, la verificación y los resultados (sección 13).
 
 **En la presentación explicas:**
 - Round Robin con sus casos de borde.
@@ -327,6 +328,7 @@ Cada uno trabaja **solo en sus archivos** (la tabla de dueños está en la secci
 4. Del 10 al 12 de diciembre:
    - Seguir paso a paso la «Instalación» del manual en su Ubuntu y anotar cada tropiezo.
    - Terminar el informe de robustez.
+5. Del 13 al 17 de diciembre, sus diapositivas: las reglas de simulación, FCFS y SJF, y la validación de entradas (sección 13).
 
 **En la presentación explicas:**
 - FCFS y SJF.
@@ -361,7 +363,9 @@ Cada uno trabaja **solo en sus archivos** (la tabla de dueños está en la secci
    - Las capturas de la sección 12.
    - «Solución de problemas».
    - La regresión final, que es repetir la lista completa después de los últimos cambios.
-5. Del 13 al 17 de diciembre: cronometrar el ensayo de la presentación.
+5. Del 13 al 17 de diciembre:
+   - Sus diapositivas: Prioridades sin desalojo, las pruebas y las lecciones aprendidas (sección 13).
+   - Cronometrar el ensayo de la presentación.
 
 **En la presentación explicas:**
 - Prioridades sin desalojo.
@@ -1024,8 +1028,34 @@ Son de 7 a 8 páginas, en PDF.
 
 Es la presentación que pide el enunciado (punto 11.4): **15 minutos**, con hasta 15 diapositivas, la demo del programa en vivo, la comparación de resultados, las conclusiones y las lecciones aprendidas.
 
-- **Diapositivas:** se hacen del 13 al 16 de diciembre, y las arman Alfredo y Luigi.
-- **Demo:** compilar con `./build.sh`, cargar un conjunto, correr cada algoritmo, comparar todos y cargar un CSV con errores.
+**Diapositivas.** Se hacen del 13 al 16 de diciembre. Cada uno hace las suyas, y Alfredo y Luigi las arman:
+1. Portada (Alfredo).
+2. Objetivo y alcance (Luigi).
+3. Arquitectura (Luigi).
+4. Reglas de simulación (Miguel).
+5. FCFS y SJF (Miguel).
+6. SRTF (Luigi).
+7. Round Robin (Guillermo).
+8. Prioridades (Andrés y Alfredo).
+9. Métricas y conclusión automática (Alfredo).
+10. Validación de entradas (Miguel).
+11. Verificación: las hojas a mano y `test_algoritmos` (Guillermo).
+12. Resultados de los 3 conjuntos (Guillermo).
+13. Pruebas y calidad (Andrés).
+14. Conclusiones (Alfredo).
+15. Lecciones aprendidas (Andrés, con lo que aporte cada uno).
+
+**Guion y tiempos.** Cada uno presenta su parte:
+
+| Parte | Diapositivas | Demo en el programa | Quién | Minutos |
+|---|---|---|---|---|
+| Apertura | 1 a 4 | Compilar con `./build.sh` y ver las pruebas en verde | Luigi y Miguel | 2 |
+| Algoritmos | 5 a 8 | Cargar el Conjunto 1 y correr cada algoritmo | Cada uno el suyo | 5 |
+| Métricas y comparación | 9 | Comparar todos: tabla, barras y conclusión | Alfredo | 2 |
+| Validación | 10 | Cargar un CSV con errores: avisa y no se cae | Miguel | 1 |
+| Verificación y pruebas | 11 a 13 | `test_algoritmos` y `test_coherencia` en la terminal | Guillermo y Andrés | 3 |
+| Cierre | 14 y 15 | — | Alfredo y Andrés | 2 |
+
 - **Ensayo:** unos días antes se hace un ensayo completo y Andrés lo cronometra. Si pasa de 15 minutos, se acorta la demo, no las conclusiones.
 - **Plan B:** si algo falla en vivo, se muestran las capturas del manual.
 
