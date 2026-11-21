@@ -1,0 +1,6 @@
+# Los scripts de bash siempre con saltos de línea LF, aunque se suban desde Windows.
+# Con saltos de Windows, Ubuntu no puede correr build.sh.
+*.sh text eol=lf
+
+# CSV de prueba que traen saltos de Windows a propósito: no se convierten.
+tests/validos_raros/** -text
