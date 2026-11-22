@@ -16,6 +16,7 @@
 
 #include "Core/algorithms/fcfs.h"
 #include "Core/algorithms/sjf.h"
+#include "Core/algorithms/srtf.h"
 
 namespace {
 
@@ -199,6 +200,7 @@ std::unique_ptr<Planificador> crearPlanificador(Algoritmo a, int /*quantum*/) {
     switch (a) {
         case Algoritmo::FCFS: return std::make_unique<FCFS>();
         case Algoritmo::SJF:  return std::make_unique<SJF>();
+        case Algoritmo::SRTF: return std::make_unique<SRTF>();
         default:              break;
     }
     throw std::invalid_argument("Ese algoritmo todavía no está listo.");
