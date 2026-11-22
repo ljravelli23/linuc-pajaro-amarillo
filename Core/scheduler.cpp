@@ -15,6 +15,7 @@
 #include <utility>
 
 #include "Core/algorithms/fcfs.h"
+#include "Core/algorithms/priority.h"
 #include "Core/algorithms/round_robin.h"
 #include "Core/algorithms/sjf.h"
 #include "Core/algorithms/srtf.h"
@@ -195,16 +196,16 @@ ResultadoSimulacion Planificador::simular(std::vector<Proceso> procesos) {
  * Arma el planificador del algoritmo pedido. La consola y la comparación lo usan
  * para no repetir código.
  * @param quantum solo lo usa Round Robin, y debe ser mayor que 0.
- * @throws std::invalid_argument si el quantum de Round Robin no es mayor que 0,
- *         o si ese algoritmo todavía no está listo.
+ * @throws std::invalid_argument si el quantum de Round Robin no es mayor que 0.
  */
 std::unique_ptr<Planificador> crearPlanificador(Algoritmo a, int quantum) {
     switch (a) {
-        case Algoritmo::FCFS:       return std::make_unique<FCFS>();
-        case Algoritmo::SJF:        return std::make_unique<SJF>();
-        case Algoritmo::SRTF:       return std::make_unique<SRTF>();
-        case Algoritmo::RoundRobin: return std::make_unique<RoundRobin>(quantum);
-        default:                    break;
+        case Algoritmo::FCFS:                 return std::make_unique<FCFS>();
+        case Algoritmo::SJF:                  return std::make_unique<SJF>();
+        case Algoritmo::SRTF:                 return std::make_unique<SRTF>();
+        case Algoritmo::RoundRobin:           return std::make_unique<RoundRobin>(quantum);
+        case Algoritmo::PrioridadSinDesalojo: return std::make_unique<Prioridades>(false);
+        case Algoritmo::PrioridadConDesalojo: return std::make_unique<Prioridades>(true);
     }
-    throw std::invalid_argument("Ese algoritmo todavía no está listo.");
+    throw std::invalid_argument("Algoritmo desconocido.");
 }
