@@ -4,3 +4,6 @@
 
 # CSV de prueba que traen saltos de Windows a propósito: no se convierten.
 tests/validos_raros/** -text
+
+# GitHub adivina el lenguaje de cada .h, y los que todavía están vacíos los cuenta como C.
+*.h linguist-language=C++
