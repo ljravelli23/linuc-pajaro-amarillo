@@ -15,6 +15,7 @@
 #include <utility>
 
 #include "Core/algorithms/fcfs.h"
+#include "Core/algorithms/sjf.h"
 
 namespace {
 
@@ -197,6 +198,7 @@ ResultadoSimulacion Planificador::simular(std::vector<Proceso> procesos) {
 std::unique_ptr<Planificador> crearPlanificador(Algoritmo a, int /*quantum*/) {
     switch (a) {
         case Algoritmo::FCFS: return std::make_unique<FCFS>();
+        case Algoritmo::SJF:  return std::make_unique<SJF>();
         default:              break;
     }
     throw std::invalid_argument("Ese algoritmo todavía no está listo.");
