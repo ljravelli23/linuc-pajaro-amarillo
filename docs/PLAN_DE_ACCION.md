@@ -1,15 +1,16 @@
 # Plan de acción · LinUC Pájaro Amarillo
 
 > **Equipo 5** · Sistemas Operativos (NRC 15784) · Prof. Gustavo Lara Jr.
-> Versión del martes 15 de diciembre de 2026.
+> Versión del miércoles 16 de diciembre de 2026.
 >
-> **Entrega:** domingo 20 de diciembre (link del repositorio + video).
+> **Entrega:** domingo 20 de diciembre: el software (link del repositorio) y el video.
 > **Parcial 2:** jueves 17 de diciembre.
-> **Defensa:** enero de 2027, virtual y con nuestras laptops (día por confirmar).
+> **Defensa:** jueves 7 de enero de 2027, virtual y con nuestras laptops.
 
 **Cómo leer esto:**
 - La sección 1 es el resumen.
 - En la sección 6 busca tu nombre: ahí está todo lo tuyo, paso a paso.
+- Todos programamos una parte y cada uno sube sus commits desde su cuenta. Los comandos están en la sección 8.
 - Las reglas de la sección 3 valen igual para el programa y para las hojas a mano.
 
 ## Índice
@@ -27,10 +28,9 @@
 11. Cálculo a mano: las 18 hojas
 12. Manual de usuario
 13. Video del 20 de diciembre
-14. Defensa en enero
+14. Defensa del 7 de enero
 15. Si sobra tiempo
 16. Riesgos y plan B
-17. Pendiente de confirmar con el profesor
 
 ## 1. Resumen
 
@@ -41,23 +41,28 @@ Hacemos un simulador de planificación de CPU **en consola**, en C++17 sobre Ubu
 - una tabla comparativa con barras;
 - la conclusión del mejor algoritmo.
 
-| Integrante | Rol | Código | Pruebas y documentos | Algoritmo a mano y en la defensa |
+**Todos programamos una parte.** Cada uno tiene sus propios archivos y los sube con sus commits, desde su cuenta. Las partes siguen la matriz del anteproyecto:
+- Luigi y Alfredo hacen el programa, como dice la matriz.
+- Guillermo, Miguel y Andrés convierten en pruebas automáticas lo que la matriz ya les daba: comparar con las hojas a mano, probar las entradas inválidas y hacer las pruebas de regresión.
+- Andrés, además, hace el generador de procesos, que usa en sus pruebas.
+
+| Integrante | Rol | Su parte del código | Pruebas y documentos | Algoritmo a mano y en la defensa |
 |---|---|---|---|---|
-| Luigi Ravelli | Director de Orquesta del CPU | Estructura, motor, algoritmos, CSV, generador y compilación | Pruebas de algoritmos, coherencia y CSV · Introducción e Instalación del manual · arma el manual · video y entrega | SRTF |
-| Alfredo Gruber | Concertino de Interfaz y Métricas | Métricas, conclusión y consola (menús, tablas, Gantt y barras) | Pruebas de métricas · Guía de uso del manual · diapositivas con Luigi | Prioridades con desalojo |
-| Guillermo Salas | Afinador de Algoritmos | — | Revisa las 18 hojas · resultados esperados · informe de verificación · Ejemplos prácticos del manual | Round Robin q=2 |
-| Miguel Delgado | Guardián de la Partitura | CSV de prueba | Catálogo de casos · informe de robustez · valida la Instalación | FCFS y SJF |
-| Andrés Rosas | Crítico de Ensayos | — | Lista de verificación · usabilidad y regresión · capturas · Solución de problemas · cronometra | Prioridades sin desalojo |
+| Luigi Ravelli | Director de Orquesta del CPU | Estructura y compilación, proceso, motor, los 5 algoritmos, lectura de CSV y `main.cpp` | Revisa y fusiona los PR · Introducción e Instalación del manual · arma el manual · video y entrega | SRTF |
+| Alfredo Gruber | Concertino de Interfaz y Métricas | Métricas, conclusión y consola (menús, tablas, Gantt y barras) | `test_metricas` · Guía de uso del manual · diapositivas con Luigi | Prioridades con desalojo |
+| Guillermo Salas | Afinador de Algoritmos | `test_algoritmos`: compara el simulador con las hojas a mano | Revisa las 18 hojas que hacemos entre todos · resultados esperados · informe de verificación · Ejemplos prácticos del manual | Round Robin q=2 |
+| Miguel Delgado | Guardián de la Partitura | CSV de prueba y `test_csv`: cada archivo malo tiene que dar su mensaje | Catálogo de casos · informe de robustez · valida la Instalación | FCFS y SJF |
+| Andrés Rosas | Crítico de Ensayos | Generador de procesos y `test_coherencia`: 200 conjuntos al azar | Lista de verificación · usabilidad y regresión · capturas · Solución de problemas · cronometra | Prioridades sin desalojo |
 
 **Hitos**
 
 | Hito | Cuándo | Qué tiene que estar listo |
 |---|---|---|
-| H0 | martes 15, en la noche | Plan aprobado, Ubuntu instalado e invitaciones al repo aceptadas |
-| H1 | viernes 18, en la noche | Todo funciona en consola y las 18 hojas están subidas y comparadas. Versión `v1.0-rc` |
-| H2 | sábado 19, en la noche | Manual en PDF, informes de pruebas y código congelado |
+| H0 | miércoles 16, en la noche | Plan fusionado, todos con Ubuntu y el repo clonado, y la estructura en `main` |
+| H1 | viernes 18, en la noche | Todo funciona en consola, las 18 hojas están subidas y todas las pruebas pasan. Versión `v1.0-rc` |
+| H2 | sábado 19, en la noche | Manual en PDF, diapositivas, informes de pruebas y código congelado |
 | H3 | domingo 20 | Video grabado, versión `v1.0` y entrega |
-| H4 | enero | Diapositivas, ensayo y defensa |
+| H4 | jueves 7 de enero | Defensa virtual, con un ensayo antes |
 
 ## 2. Lo que ya está decidido
 
@@ -79,10 +84,15 @@ Hacemos un simulador de planificación de CPU **en consola**, en C++17 sobre Ubu
 - **Conjunto 3:** lo armamos nosotros (sección 4).
 - **Cálculo a mano:** 18 hojas repartidas entre los cinco (sección 11).
 - **Manual:** de 7 a 8 páginas, con las 5 secciones del enunciado.
+- **Entrega del 20:** el software y el video.
+  - El software va en el repositorio: código, script de compilación, ejecutable, CSV de ejemplo y manual en PDF.
+  - El manual va porque el enunciado lo pone entre los entregables (punto 11.3).
+- **Video del 20:** es la presentación del punto 11.4 del enunciado: 15 minutos, hasta 15 diapositivas, la demo, la comparación de resultados, las conclusiones y las lecciones aprendidas (sección 13).
+- **Defensa:** jueves 7 de enero, virtual, con las mismas diapositivas (sección 14).
 - **Plataforma:**
   - Ubuntu 24.04 LTS. Quien use Windows lo instala en WSL 2 (sección 7).
   - C++17, GCC 13, CMake y GoogleTest.
-- **Git:** una rama por tarea. Todo entra por PR, y Luigi revisa y fusiona.
+- **Git:** cada uno hace sus ramas, sus commits y sus PR desde su cuenta (sección 8). Luigi revisa y fusiona.
 - **Privacidad:** el repo es público. No pueden aparecer C.I., correos ni teléfonos en archivos, fotos, commits ni capturas.
 
 ## 3. Reglas de simulación
@@ -139,48 +149,47 @@ Cada celda es (llegada, ráfaga, prioridad).
 
 ## 5. Calendario día por día
 
-### Martes 15, en la noche · H0
+### Miércoles 16 · H0
 
 - **Todos:**
   - Leer este plan.
-  - Instalar Ubuntu y las herramientas (sección 7).
-  - Aceptar la invitación al repo y configurar el correo privado de GitHub.
-  - Empezar su primera hoja.
+  - Instalar Ubuntu y las herramientas, aceptar la invitación al repo, configurar el correo privado y clonar (sección 7).
+  - Empezar su primera hoja, que además sirve de repaso para el parcial.
 - **Luigi:**
-  - Fusionar este plan y mandarlo al grupo.
-  - Invitar a los cuatro como colaboradores (Settings → Collaborators).
-  - Hacerle al profe las preguntas de la sección 17.
-  - Instalar Ubuntu, porque sin eso no se compila nada.
-  - Empezar la rama `feat/estructura`.
-
-### Miércoles 16 · el motor
-
-- **Luigi:**
-  - Deja lista `feat/estructura` en la mañana, para que Alfredo pueda arrancar.
-  - Después hace `feat/motor-y-algoritmos` y `feat/csv-y-generador`.
-- **Alfredo:** `feat/metricas`, contra los encabezados de `feat/estructura`.
-- **Miguel:** `test/csv`, con los CSV y el catálogo.
-- **Guillermo:** la plantilla `resultados_esperados.md`.
-- **Andrés:** la lista de verificación.
-- **Todos:** siguen con sus hojas, que además sirven de repaso para el parcial.
+  - Fusionar este plan.
+  - Subir `feat/estructura`: carpetas, CMake, `build.sh`, la revisión automática, los encabezados de la sección 9.2 y un archivo vacío para cada parte. Así nadie tiene que tocar el `CMakeLists.txt`.
+  - Empezar `feat/motor-y-algoritmos`.
+- **Cuando la estructura esté en `main`,** cada uno crea su rama (comandos en la sección 8):
+  - **Alfredo:** `feat/metricas`.
+  - **Andrés:** `feat/generador`.
+- **Lo que no necesita código, desde ya:**
+  - **Miguel:** `test/csv-archivos`, con los CSV y el catálogo.
+  - **Guillermo:** la plantilla de `resultados_esperados.md`.
+  - **Andrés:** la lista de verificación.
 
 ### Jueves 17 · Parcial 2
 
 - No hay reuniones. Quien termine sus hojas, las sube.
-- Luigi revisa los PR en la noche si puede.
+- **Luigi:** termina el motor y los algoritmos, empieza `feat/csv` y revisa los PR en la noche.
+- **Alfredo:** si puede, empieza `feat/consola` en la noche.
 
 ### Viernes 18 (día libre) · H1
 
-- **Todos:** las 18 hojas subidas. Lo ideal es antes del mediodía, para comparar en la tarde.
+- **Todos:** las 18 hojas subidas, mejor antes del mediodía.
 - **Guillermo:**
-  - Compara hoja por hoja con el simulador.
-  - Abre un Issue por cada diferencia.
+  - Pasa las hojas a `resultados_esperados.md`.
+  - En la rama `test/algoritmos`, convierte cada hoja en una prueba (sección 10).
+  - Si una prueba falla, abre un Issue y lo revisa con el dueño de la hoja y con Luigi.
   - Escribe el informe de verificación.
-- **Luigi:** pasa los resultados ya verificados a las pruebas automáticas, corrige e integra.
-- **Alfredo:** `feat/consola`, con los menús, las tablas, el Gantt con colores, las barras y la conclusión.
-- **Miguel:** prueba en el programa cada caso inválido, abre los Issues y escribe el informe de robustez.
-- **Andrés:** hace la primera pasada de la lista de verificación, abre los Issues y toma las primeras capturas.
-- **En la noche:** si todo pasa, Luigi marca la versión `v1.0-rc`.
+- **Miguel:**
+  - En la rama `test/csv`, escribe `test_csv` con sus archivos.
+  - Prueba en el programa cada caso inválido y abre un Issue por cada fallo.
+- **Andrés:**
+  - En la rama `test/coherencia`, escribe `test_coherencia`.
+  - Hace la primera pasada de la lista de verificación y abre los Issues.
+- **Alfredo:** termina `feat/consola`, con los menús, las tablas, el Gantt con colores, las barras y la conclusión.
+- **Luigi:** termina `feat/csv`, revisa y fusiona los PR, corrige los Issues e integra.
+- **En la noche:** si todas las pruebas pasan, Luigi marca la versión `v1.0-rc`.
 
 ### Sábado 19 · H2
 
@@ -188,58 +197,58 @@ Cada celda es (llegada, ráfaga, prioridad).
   - Cada dueño escribe su sección (sección 12).
   - Andrés pone las capturas.
   - Luigi lo arma y lo exporta a PDF.
-- **Miguel:** sigue la sección «Instalación» al pie de la letra y anota cada tropiezo.
-- **Luigi y Alfredo:** ponen los comentarios de cabecera en todos sus archivos y funciones.
+- **Diapositivas del video:** cada uno hace las de su parte (sección 13), y Alfredo y Luigi las arman.
+- **Miguel:** sigue la sección «Instalación» al pie de la letra, anota cada tropiezo y termina el informe de robustez.
+- **Todos:** ponen los comentarios de cabecera en sus archivos y funciones.
 - **Andrés:** hace la regresión final con la lista.
-- **Luigi y Andrés:** escriben el guion del video y hacen una grabación de prueba.
+- **Luigi y Andrés:** escriben el guion del video y hacen una grabación de prueba, que Andrés cronometra.
 - **En la noche:** se congela el código. Desde aquí solo se corrigen errores.
 
 ### Domingo 20 · H3 · entrega
 
-- Se graba el video (sección 13).
+- Se graba el video, con las diapositivas y la demo (sección 13).
 - **Luigi:**
   - Marca la versión `v1.0`.
   - Publica el release con el ejecutable, los CSV y el manual.
   - Entrega el link y el video antes de la hora límite.
 
-### Enero · H4 · defensa
+### Enero · H4 · defensa del jueves 7
 
-- **Luigi y Alfredo:** las diapositivas (máximo 15).
-- **Andrés:** el ensayo cronometrado.
-- **Todos:** repasan su algoritmo y su parte (sección 14).
+- **Luigi y Alfredo:** repasan las diapositivas del video para usarlas en la defensa.
+- **Andrés:** un ensayo cronometrado unos días antes.
+- **Todos:** repasan su algoritmo y su parte del código (sección 14).
 
 ## 6. Qué hace cada integrante
+
+Cada uno trabaja **solo en sus archivos** (la tabla de dueños está en la sección 9.1) y sube sus commits desde su cuenta, con los comandos de la sección 8.
 
 ### Luigi · Director de Orquesta del CPU
 
 **Entregables:**
-- `CMakeLists.txt`, `build.sh` y la revisión automática en GitHub.
+- `CMakeLists.txt`, `build.sh`, `.gitattributes` y la revisión automática en GitHub.
 - `Core/process`, `Core/scheduler` y `Core/algorithms/*`.
-- `Utils/file_handler` y `Utils/process_generator`.
+- `Utils/file_handler`.
 - `main.cpp`, junto con Alfredo.
-- Las pruebas de algoritmos, de coherencia y de CSV.
+- En `test_algoritmos`, la prueba del ejemplo de clase, y en `test_csv`, un caso de muestra. Les sirven de modelo a Guillermo y a Miguel.
+- La revisión y la fusión de todos los PR.
 - Las secciones «Introducción» e «Instalación» del manual, y el manual armado.
-- El video, el release y el contacto con el profe.
+- El video, el release y el contacto con el profesor.
 
 **Paso a paso:**
-1. Hoy: lo de H0.
-2. Rama `feat/estructura`:
+1. Miércoles: lo de H0 y la rama `feat/estructura`:
    - Carpetas, CMake, `build.sh`, `.gitattributes` y la revisión automática.
-   - Los encabezados de la sección 9.2, con las funciones vacías pero compilando.
-   - Se fusiona el miércoles en la mañana.
-3. Rama `feat/motor-y-algoritmos`:
+   - Los encabezados de la sección 9.2 y un archivo vacío para cada parte, todo compilando.
+   - Se fusiona apenas la revisión automática salga en verde, para que los demás arranquen.
+2. Miércoles y jueves, rama `feat/motor-y-algoritmos`:
    - `process.cpp` y `scheduler.cpp`, con el motor de la sección 9.3.
    - Los 5 algoritmos de la sección 9.4.
-   - `test_algoritmos` (ejemplo de clase y casos de borde) y `test_coherencia`.
-4. Rama `feat/csv-y-generador`:
-   - Carga, validación, guardado y exportación de CSV.
-   - Conjuntos predefinidos y aleatorios.
-   - `test_csv`, con los archivos de Miguel.
-5. Viernes:
-   - Pasa a `test_algoritmos` los valores verificados de las hojas.
-   - Corrige los Issues e integra la consola.
-6. Sábado: escribe «Introducción» e «Instalación», arma el manual y escribe el guion del video.
-7. Domingo: video, `v1.0`, release y entrega.
+   - En `test_algoritmos`, la prueba del ejemplo de clase.
+3. Jueves y viernes, rama `feat/csv`:
+   - Carga, validación, guardado y exportación de CSV (sección 9.8), probados con los archivos de Miguel.
+   - En `test_csv`, un caso de muestra.
+4. Viernes: revisa y fusiona los PR, corrige los Issues e integra la consola. En la noche, `v1.0-rc`.
+5. Sábado: escribe «Introducción» e «Instalación», arma el manual, arma las diapositivas con Alfredo y escribe el guion del video.
+6. Domingo: video, `v1.0`, release y entrega.
 
 **En la defensa explicas:**
 - La arquitectura.
@@ -250,21 +259,21 @@ Cada celda es (llegada, ráfaga, prioridad).
 ### Alfredo · Concertino de Interfaz y Métricas
 
 **Entregables:**
-- `Core/metrics`, con la conclusión.
+- `Core/metrics`, con la comparación y la conclusión.
 - `UI/results_display` y `UI/interface`.
 - `main.cpp`, junto con Luigi.
 - `test_metricas`.
 - La sección «Guía de uso» del manual.
-- Las diapositivas, junto con Luigi.
+- Las diapositivas: las arma con Luigi, con las que le pasa cada uno.
 - Además, copresenta la demo.
 
 **Paso a paso:**
-1. Hoy: instalar el entorno y empezar sus hojas de Prioridades con desalojo.
-2. Miércoles, rama `feat/metricas`:
+1. Miércoles: instalar el entorno y empezar sus hojas de Prioridades con desalojo.
+2. Miércoles a viernes, rama `feat/metricas`:
    - Las funciones de la sección 9.5.
-   - `test_metricas`, con el ejemplo de clase y un empate armado a propósito.
-3. Viernes, rama `feat/consola`: `results_display` (sección 9.6) e `interface` (sección 9.7).
-4. Sábado: escribe la «Guía de uso» con las capturas de Andrés y pone los comentarios de cabecera.
+   - `test_metricas`, con el ejemplo de clase y un empate armado a propósito. Los resultados de prueba se pueden armar a mano, sin esperar al motor.
+3. Jueves en la noche y viernes, rama `feat/consola`: `results_display` (sección 9.6) e `interface` (sección 9.7).
+4. Sábado: escribe la «Guía de uso» con las capturas de Andrés, pone los comentarios de cabecera y arma las diapositivas con Luigi.
 5. Solo si H1 quedó listo el viernes: la mejora del reporte con gráficos (sección 15).
 
 **En la defensa explicas:**
@@ -278,11 +287,12 @@ Cada celda es (llegada, ráfaga, prioridad).
 **Entregables:**
 - Sus 3 hojas de Round Robin q=2 y la revisión de las 18.
 - `docs/calculos/resultados_esperados.md`.
+- `tests/test_algoritmos.cpp`, con un caso por hoja.
 - `docs/informes/verificacion.md`.
 - La sección «Ejemplos prácticos» del manual.
 
 **Paso a paso:**
-1. Martes y miércoles: sus hojas de RR q=2 (conjuntos 1, 2 y 3), con las cuatro reglas de RR de la sección 3.
+1. Miércoles: sus hojas de RR q=2 (conjuntos 1, 2 y 3), con las cuatro reglas de RR de la sección 3.
 2. Miércoles: crear `resultados_esperados.md`, con una tabla por conjunto y algoritmo como esta:
 
    | Proceso | 1.ª vez en la CPU | TF | TTR | TE | TR |
@@ -290,50 +300,62 @@ Cada celda es (llegada, ráfaga, prioridad).
 
    Debajo de cada tabla van los promedios, el throughput y el uso de CPU.
 3. Jueves y viernes: revisar cada hoja que suban, con las pruebas de coherencia de la sección 11.
-4. Viernes:
+4. Viernes, rama `test/algoritmos`:
    - Pasar todas las hojas a `resultados_esperados.md`.
-   - Compararlas con el simulador.
+   - En `test_algoritmos.cpp`, escribir un caso por hoja copiando el modelo del ejemplo de clase (sección 10).
+   - Correr `./build.sh`. Cada prueba que falla es una diferencia entre una hoja y el simulador.
    - Abrir un Issue por cada diferencia, con la hoja, el proceso, el valor a mano y el del simulador.
-   - Con Luigi, rehacer el tramo a mano y ver quién se equivocó.
+   - Con el dueño de la hoja y con Luigi, rehacer el tramo a mano y ver quién se equivocó.
 5. Sábado:
    - El informe de verificación.
    - «Ejemplos prácticos»: los conjuntos 1 y 3, explicados y con capturas.
+   - Sus diapositivas: Round Robin, la verificación y los resultados (sección 13).
 
-**En la defensa explicas:** Round Robin con sus casos de borde, y cómo verificamos los resultados.
+**En la defensa explicas:**
+- Round Robin con sus casos de borde.
+- Cómo verificamos los resultados: las hojas y `test_algoritmos`.
 
 ### Miguel · Guardián de la Partitura
 
 **Entregables:**
 - Sus 6 hojas de FCFS y SJF.
-- `tests/conjuntos/*.csv` y `tests/invalidos/*.csv`.
+- `tests/conjuntos/*.csv`, `tests/invalidos/*.csv` y `tests/validos_raros/*.csv`.
 - `tests/CATALOGO_CASOS.md`.
+- `tests/test_csv.cpp`.
 - `docs/informes/robustez.md`.
 - La validación de la sección «Instalación».
 
 **Paso a paso:**
-1. Martes y miércoles: sus hojas de FCFS y SJF.
-2. Miércoles, rama `test/csv`: los CSV de la sección 9.8 y el catálogo, que dice de cada archivo qué prueba y qué debe pasar.
-3. Viernes:
+1. Miércoles y jueves: sus hojas de FCFS y SJF.
+2. Miércoles, rama `test/csv-archivos`: los CSV de la sección 9.8 y el catálogo, que dice de cada archivo qué prueba y qué debe pasar. Se fusiona temprano, porque Luigi los usa para probar la lectura de CSV.
+3. Viernes, cuando `feat/csv` esté en `main`, rama `test/csv`:
+   - En `test_csv.cpp`, un caso por cada archivo del catálogo, copiando el caso de muestra de Luigi.
+   - Una prueba que revise que los conjuntos del generador de Andrés coincidan con sus CSV.
+4. Viernes y sábado:
    - Probar en el programa cada archivo inválido.
    - Probar también los errores al escribir a mano: letras, negativos, quantum 0, Enter vacío y Ctrl+D.
    - Abrir un Issue por cada fallo y escribir el informe de robustez.
-4. Sábado: seguir paso a paso la «Instalación» del manual en su Ubuntu y anotar cada tropiezo.
+5. Sábado:
+   - Seguir paso a paso la «Instalación» del manual en su Ubuntu y anotar cada tropiezo.
+   - Sus diapositivas: las reglas de simulación, FCFS y SJF, y la validación de entradas (sección 13).
 
 **En la defensa explicas:**
 - FCFS y SJF.
-- La validación de entradas, con la demo de un CSV malo.
+- La validación de entradas, con la demo de un CSV malo y `test_csv`.
 
 ### Andrés · Crítico de Ensayos
 
 **Entregables:**
 - Sus 3 hojas de Prioridades sin desalojo.
+- `Utils/process_generator`: los conjuntos predefinidos y los aleatorios (sección 9.9).
+- `tests/test_coherencia.cpp` (sección 10).
 - `docs/informes/lista_de_verificacion.md` y `docs/informes/usabilidad_y_regresion.md`.
 - Las capturas.
 - La sección «Solución de problemas».
 - Los cronometrajes.
 
 **Paso a paso:**
-1. Martes y miércoles: sus hojas.
+1. Miércoles y jueves: sus hojas.
 2. Miércoles: la lista de verificación. Tiene que cubrir:
    - cada opción del menú;
    - cada algoritmo;
@@ -341,17 +363,21 @@ Cada celda es (llegada, ráfaga, prioridad).
    - los colores encendidos y apagados;
    - una terminal angosta;
    - salir y volver a entrar.
-3. Viernes: la primera pasada completa, con un Issue por cada fallo.
-4. Sábado:
+3. Miércoles a viernes, rama `feat/generador`: `conjuntoPredefinido`, `ejemploDeClase` y `generarAleatorios`.
+4. Viernes, cuando el motor y el generador estén en `main`:
+   - Rama `test/coherencia`: `test_coherencia.cpp`, con las reglas de la sección 10.
+   - La primera pasada de la lista, con un Issue por cada fallo.
+5. Sábado:
    - Las capturas de la sección 12.
    - «Solución de problemas».
    - La regresión final, que es repetir la lista completa después de los últimos cambios.
-5. Cronometrar el video el domingo y el ensayo en enero.
+   - Sus diapositivas: Prioridades sin desalojo, las pruebas y las lecciones aprendidas (sección 13).
+6. Cronometrar el video el domingo y el ensayo antes de la defensa.
 
 **En la defensa explicas:**
 - Prioridades sin desalojo.
 - La inanición.
-- Cómo probamos la aplicación.
+- Cómo probamos la aplicación: la lista y `test_coherencia`.
 
 ## 7. Preparar la computadora
 
@@ -362,9 +388,17 @@ wsl --install -d Ubuntu-24.04
 ```
 
 - Pide crear un usuario y una contraseña de Linux.
-  - Son nuevos y solo valen para Ubuntu; no son los de Windows.
-  - La contraseña no se ve al escribirla. Es normal.
+  - El usuario va en minúsculas y sin espacios, por ejemplo `luigi`. Con mayúsculas sale «Invalid username».
+  - La contraseña es nueva y solo vale para Ubuntu; no es la de Windows. No se ve al escribirla, y es normal. Si las dos no coinciden, se responde `y` y se repite.
+- Al terminar, esa misma ventana ya es Ubuntu.
 - Si pide reiniciar, se reinicia y se abre «Ubuntu 24.04» desde el menú Inicio.
+
+**¿Estoy en Windows o en Ubuntu?** Mira cómo empieza la línea:
+- `PS C:\Users\...>` es PowerShell, en Windows. Ahí funcionan los comandos que empiezan con `wsl`.
+- `usuario@nombre-de-la-pc:~$` es Ubuntu. Ahí `wsl` no existe y van los comandos de Linux.
+- Desde PowerShell se entra a Ubuntu con `wsl -d Ubuntu-24.04`, y se sale con `exit`.
+
+**Antes de clonar**, aceptar la invitación al repo en https://github.com/ljravelli23/linuc-pajaro-amarillo/invitations (también llega por correo).
 
 **Dentro de Ubuntu:**
 
@@ -375,9 +409,11 @@ gh repo clone ljravelli23/linuc-pajaro-amarillo
 cd linuc-pajaro-amarillo
 git config user.name "Tu nombre"
 git config user.email "TU_DIRECCION@users.noreply.github.com"
-./build.sh                     # funciona desde el miércoles, cuando esté la estructura
+./build.sh                     # funciona cuando la estructura esté en main
 ```
 
+- `sudo` pide la contraseña de Linux.
+- En `gh auth login`, si no se abre el navegador, se abre https://github.com/login/device en Windows y se escribe el código que muestra la terminal.
 - **Correo privado:**
   - En GitHub, entrar a Settings → Emails.
   - Activar «Keep my email addresses private» y también «Block command line pushes that expose my email».
@@ -386,17 +422,74 @@ git config user.email "TU_DIRECCION@users.noreply.github.com"
 - **Dónde trabajar:**
   - Dentro de Ubuntu (`~/linuc-pajaro-amarillo`), no en `/mnt/c/...`. Es más rápido y da menos problemas.
   - Los archivos de Windows se ven desde Ubuntu en `/mnt/c/Users/<usuario>/...`.
+  - Para editar sirve cualquier editor. Con VS Code y su extensión WSL, `code .` abre la carpeta desde Ubuntu.
 - Si alguien tiene Mac, que le avise a Luigi.
-- Si alguien no puede instalar, igual hace sus hojas y documentos y los sube desde la web.
+- Si alguien no puede instalar, igual hace su parte: sube su código desde la web, y la revisión automática lo compila y lo prueba (sección 8).
 
 ## 8. Git y GitHub
 
 ### Reglas
 
 - Nadie sube directo a `main`. Todo entra por PR con la revisión automática en verde, y Luigi lo fusiona.
+- Cada uno hace sus ramas, sus commits y sus PR desde su propia cuenta. Así queda registrado lo que aportó cada quien.
+- Cada uno toca solo sus archivos (sección 9.1). Si necesitas cambiar uno ajeno, avísale a su dueño.
 - Una rama por tarea, con nombre `tipo/tema`. Los tipos son `feat/`, `test/`, `docs/` y `fix/`.
-- Commits pequeños, en español y en imperativo, como «Agrega SRTF» o «Corrige el empate de SJF».
+- Commits pequeños y frecuentes: uno cada vez que algo funcione, no uno gigante al final.
+- Los mensajes van en español y en imperativo, como «Agrega SRTF» o «Corrige el empate de SJF».
 - Nada de datos personales (C.I., correos, teléfonos) en archivos, fotos, capturas ni commits.
+
+### Comandos, paso a paso
+
+Se escriben en Ubuntu, dentro de la carpeta del repo (`cd ~/linuc-pajaro-amarillo`). El ejemplo usa la rama y el archivo de Guillermo; cada uno pone los suyos.
+
+```bash
+# 1. Antes de empezar una tarea: traer lo último de main y crear tu rama
+git switch main
+git pull
+git switch -c test/algoritmos
+
+# 2. Trabajar y probar
+./build.sh
+
+# 3. Guardar un avance (se repite cada vez que algo funcione)
+git status                          # muestra qué archivos cambiaste
+git add tests/test_algoritmos.cpp   # solo tus archivos
+git commit -m "Agrega las pruebas de FCFS del conjunto 1"
+
+# 4. Subir la rama (la primera vez con -u; después basta con git push)
+git push -u origin test/algoritmos
+
+# 5. Abrir el PR (o en la web, con el botón «Compare & pull request»)
+gh pr create --base main --fill
+
+# 6. Si Luigi pide cambios: corriges, y otra vez add, commit y push. El PR se actualiza solo.
+
+# 7. Cuando Luigi lo fusione: volver a main y traer lo nuevo
+git switch main
+git pull
+```
+
+**Solo Luigi** (fusionar y marcar versiones):
+
+```bash
+gh pr list                              # los PR abiertos
+gh pr checks 5                          # cómo va la revisión automática del PR 5
+gh pr merge 5 --merge --delete-branch   # fusiona el PR 5 y borra su rama
+git switch main
+git pull
+git tag -a v1.0-rc -m "Versión candidata"
+git push origin v1.0-rc
+```
+
+**Si algo sale mal:**
+
+| Mensaje o situación | Qué hacer |
+|---|---|
+| `Author identity unknown` | Falta el `git config` de la sección 7 |
+| `git push` pide usuario y contraseña | Falta `gh auth login` |
+| `rejected` y `fetch first` al hacer `git push` | Alguien subió a tu rama antes que tú: `git pull --rebase` y otra vez `git push` |
+| Hiciste cambios estando en `main` | `git switch -c tu-rama` se los lleva a una rama nueva, sin perderlos |
+| `CONFLICT` | No borres nada y avísale a Luigi |
 
 ### Subir archivos sin consola (fotos, CSV o informes)
 
@@ -409,13 +502,17 @@ git config user.email "TU_DIRECCION@users.noreply.github.com"
 
 | Rama | Dueño | Contenido | Cuándo |
 |---|---|---|---|
-| `docs/plan-de-accion` | Luigi | Este plan | mar 15 |
-| `feat/estructura` | Luigi | Carpetas, CMake, `build.sh`, encabezados y revisión automática | mié 16, en la mañana |
-| `feat/motor-y-algoritmos` | Luigi | Proceso, motor, los 5 algoritmos y sus pruebas | mié 16 |
-| `feat/csv-y-generador` | Luigi | Leer, validar, guardar y exportar CSV; conjuntos y aleatorios | mié 16 a vie 18 |
-| `feat/metricas` | Alfredo | Métricas, comparación, conclusión y sus pruebas | mié 16 a vie 18 |
-| `feat/consola` | Alfredo | Menús, tablas, Gantt, barras y colores | vie 18 |
-| `test/csv` | Miguel | CSV válidos e inválidos, y el catálogo | mié 16 a vie 18 |
+| `docs/plan-de-accion` | Luigi | Este plan | mar 15 y mié 16 |
+| `feat/estructura` | Luigi | Carpetas, CMake, `build.sh`, encabezados, un archivo vacío por parte y la revisión automática | mié 16 |
+| `feat/motor-y-algoritmos` | Luigi | Proceso, motor, los 5 algoritmos y la prueba del ejemplo de clase | mié 16 y jue 17 |
+| `feat/csv` | Luigi | Leer, validar, guardar y exportar CSV | jue 17 y vie 18 |
+| `feat/metricas` | Alfredo | Métricas, comparación, conclusión y `test_metricas` | mié 16 a vie 18 |
+| `feat/consola` | Alfredo | Menús, tablas, Gantt, barras y colores | jue 17 en la noche y vie 18 |
+| `test/csv-archivos` | Miguel | CSV válidos e inválidos y el catálogo | mié 16 y jue 17 |
+| `test/csv` | Miguel | `test_csv` | vie 18 |
+| `feat/generador` | Andrés | Conjuntos predefinidos y aleatorios | mié 16 a vie 18 |
+| `test/coherencia` | Andrés | `test_coherencia` | vie 18 |
+| `test/algoritmos` | Guillermo | `test_algoritmos`, con un caso por hoja | vie 18 |
 | `docs/calculos-a-mano` | Cada uno sube lo suyo y Guillermo abre el PR | Las 18 hojas y `resultados_esperados.md` | hasta el vie 18 |
 | `docs/informes` | Guillermo, Miguel y Andrés, cada uno con su archivo | Verificación, robustez, lista de verificación y usabilidad | vie 18 y sáb 19 |
 | `docs/manual` | Luigi, que lo arma | Manual en PDF | sáb 19 |
@@ -437,7 +534,7 @@ Cada PR se compila y se prueba solo en Ubuntu 24.04 con GitHub Actions. Si sale 
 
 - `v1.0-rc` el viernes, si todo funciona.
 - `v1.0` el domingo: es lo que se entrega.
-- Después del 20 no se toca `main` hasta la defensa, salvo que el profe diga otra cosa.
+- Después del 20 no se toca `main` hasta la defensa.
 
 ## 9. Arquitectura: carpetas, archivos y funciones
 
@@ -472,6 +569,7 @@ linuc-pajaro-amarillo/
 │   ├── invalidos/                  CSV con errores a propósito
 │   ├── validos_raros/              CSV válidos con formato raro (;, BOM, saltos de Windows)
 │   ├── CATALOGO_CASOS.md           qué prueba cada archivo y qué debe pasar
+│   ├── util_pruebas.h              ayudas para las pruebas: procesos(), inicio(), fin() y ruta()
 │   ├── test_algoritmos.cpp
 │   ├── test_coherencia.cpp
 │   ├── test_metricas.cpp
@@ -484,6 +582,20 @@ linuc-pajaro-amarillo/
 │   └── manual/                     Manual_de_usuario.pdf
 └── .github/workflows/compilar.yml  compila y prueba cada PR en Ubuntu 24.04
 ```
+
+**Dueños de los archivos.** Cada uno toca solo los suyos.
+
+| Archivos | Dueño |
+|---|---|
+| `CMakeLists.txt`, `build.sh`, `.gitattributes`, `.github/` y `tests/util_pruebas.h` | Luigi |
+| `Core/process`, `Core/scheduler`, `Core/algorithms/` y `Utils/file_handler` | Luigi |
+| `main.cpp` | Luigi y Alfredo |
+| `Core/metrics`, `UI/` y `tests/test_metricas.cpp` | Alfredo |
+| `tests/test_algoritmos.cpp` y `docs/calculos/resultados_esperados.md` | Guillermo. La prueba del ejemplo de clase la deja Luigi |
+| `tests/conjuntos/`, `tests/invalidos/`, `tests/validos_raros/`, `tests/CATALOGO_CASOS.md` y `tests/test_csv.cpp` | Miguel. El caso de muestra lo deja Luigi |
+| `Utils/process_generator` y `tests/test_coherencia.cpp` | Andrés |
+| `docs/informes/` | Guillermo, Miguel y Andrés, cada uno con su archivo |
+| Las hojas en `docs/calculos/` | Cada uno, la suya |
 
 ### 9.2 Contrato de datos
 
@@ -598,7 +710,6 @@ struct Conclusion { std::vector<std::string> mejores; double espera = 0; std::st
 | `calcularSistema` | Promedios, throughput y uso de CPU | Sumas ÷ n. El tiempo total es el último TF y el tiempo ocupado es la suma de las ráfagas |
 | `compararTodos` | Corre las 8 configuraciones con los mismos procesos | FCFS, SJF, SRTF, RR con q=2, q=4 y q=6, y Prioridades sin y con desalojo |
 | `elegirMejor` | Elige la menor espera promedio y nombra a todos los empatados | Compara la **suma entera** de esperas (n es el mismo), así no hay errores de redondeo |
-| `verificarCoherencia` | Revisa que un resultado tenga sentido | Aplica las pruebas de la sección 11 y, si algo falla, dice qué |
 
 ### 9.6 Pantallas de resultados (`UI/results_display`)
 
@@ -746,6 +857,17 @@ P2,1,4,1
 | `guardarCSV` | Guarda los procesos actuales |
 | `exportarResultados` y `exportarComparacion` | Guardan los resultados en CSV |
 
+Lo que devuelve `cargarCSV`:
+
+```cpp
+struct ErrorCSV { int linea; std::string mensaje; };   // linea 0 = el archivo completo
+struct ResultadoCarga {
+    std::vector<Proceso> procesos;    // vacío si hubo errores
+    std::vector<ErrorCSV> errores;    // todos, en orden de línea
+    bool ok() const { return errores.empty(); }
+};
+```
+
 **Catálogo inicial de errores.** Miguel lo completa en `tests/CATALOGO_CASOS.md`.
 
 | Caso | Ejemplo | Mensaje |
@@ -774,7 +896,7 @@ P2,1,4,1
 
 | Función | Qué hace |
 |---|---|
-| `conjuntoPredefinido(n)` | Devuelve los conjuntos 1, 2 y 3 de la sección 4. Una prueba revisa que coincidan con sus CSV |
+| `conjuntoPredefinido(n)` | Devuelve los conjuntos 1, 2 y 3 de la sección 4. La prueba de Miguel revisa que coincidan con sus CSV |
 | `ejemploDeClase()` | Devuelve el ejemplo de SJF expropiativo de clase |
 | `generarAleatorios(cantidad, semilla, …)` | Genera procesos al azar con `std::mt19937`. La misma semilla da los mismos procesos, así un caso se puede repetir |
 
@@ -791,7 +913,7 @@ P2,1,4,1
   - `./build.sh debug` compila con símbolos de depuración.
   - `./build.sh --sin-pruebas` compila sin correr las pruebas.
 - **`.github/workflows/compilar.yml`:** en cada PR y en `main`, instala lo necesario en Ubuntu 24.04, corre `./build.sh` y marca verde o rojo.
-- **Comentarios de cabecera:** cada archivo empieza con uno y cada función pública lleva el suyo.
+- **Comentarios de cabecera:** cada archivo empieza con uno y cada función pública lleva el suyo. Cada uno pone su nombre en `@author`.
 
   ```cpp
   /**
@@ -805,14 +927,43 @@ P2,1,4,1
 
 ## 10. Pruebas automáticas
 
-Se hacen con GoogleTest.
+Se hacen con GoogleTest y corren solas en cada PR (sección 8). Cada archivo tiene su dueño:
 
 | Archivo | Qué prueba | De dónde salen los valores esperados | Quién |
 |---|---|---|---|
-| `test_algoritmos.cpp` | El Gantt y el TF de cada proceso en los 3 conjuntos con las 8 configuraciones, más el ejemplo de clase | De las hojas a mano verificadas por Guillermo y del ejemplo de clase | Luigi |
-| `test_coherencia.cpp` | Las pruebas de la sección 11 en todos los conjuntos y en 200 conjuntos aleatorios con semillas fijas | De las propias reglas | Luigi |
+| `test_algoritmos.cpp` | El inicio y el TF de cada proceso en las 18 hojas (6 configuraciones en los 3 conjuntos), más el ejemplo de clase | De las hojas a mano revisadas por Guillermo y del ejemplo de clase | Guillermo. Luigi deja el modelo con el ejemplo de clase |
+| `test_coherencia.cpp` | Las reglas de abajo, con las 8 configuraciones, en los 3 conjuntos, el ejemplo de clase y 200 conjuntos al azar con semillas fijas | De las propias reglas | Andrés |
 | `test_metricas.cpp` | Las fórmulas, los 2 decimales, la CPU ociosa y los empates | Del ejemplo de clase y de casos pequeños hechos a mano | Alfredo |
-| `test_csv.cpp` | Que cada archivo inválido dé su mensaje, que los válidos raros carguen y que guardar y volver a cargar dé lo mismo | Del catálogo de Miguel | Luigi |
+| `test_csv.cpp` | Que cada archivo inválido dé su mensaje, que los válidos raros carguen, que guardar y volver a cargar dé lo mismo y que los conjuntos del generador coincidan con los CSV | Del catálogo de Miguel | Miguel. Luigi deja un caso de muestra |
+
+Round Robin con q=4 y q=6 no tiene hojas a mano. Lo cubre `test_coherencia`.
+
+**Modelo de `test_algoritmos`.** Guillermo copia este bloque por cada hoja y cambia el nombre, los procesos y los valores:
+
+```cpp
+// Ejemplo de clase, SJF expropiativo (SRTF). En clase dio TF 16, 7, 5 y 11.
+TEST(SRTF, EjemploDeClase) {
+    auto r = crearPlanificador(Algoritmo::SRTF)->simular(
+        procesos({{"P1", 0, 7, 1}, {"P2", 2, 4, 1}, {"P3", 4, 1, 1}, {"P4", 5, 4, 1}}));
+    EXPECT_EQ(inicio(r, "P1"), 0);   EXPECT_EQ(fin(r, "P1"), 16);
+    EXPECT_EQ(inicio(r, "P2"), 2);   EXPECT_EQ(fin(r, "P2"), 7);
+    EXPECT_EQ(inicio(r, "P3"), 4);   EXPECT_EQ(fin(r, "P3"), 5);
+    EXPECT_EQ(inicio(r, "P4"), 7);   EXPECT_EQ(fin(r, "P4"), 11);
+}
+```
+
+- `procesos()`, `inicio()`, `fin()` y `ruta()` son ayudas que trae `tests/util_pruebas.h`.
+- Con el inicio y el TF salen todas las métricas de la hoja.
+
+**Reglas que revisa `test_coherencia`:**
+- Todos los procesos terminan y ninguno empieza antes de llegar.
+- Los bloques de cada proceso en el Gantt suman su ráfaga.
+- Los bloques del Gantt van seguidos, sin pisarse ni dejar huecos, desde 0 hasta el tiempo total.
+- La CPU nunca está ociosa si hay alguien en la cola.
+- El último TF es igual a la suma de las ráfagas más el tiempo ocioso.
+- En cada proceso, TTR = TE + ráfaga y TR ≤ TE.
+- En FCFS, SJF y Prioridades sin desalojo, cada proceso corre de un tirón (un solo bloque), así que TR = TE.
+- La misma semilla da los mismos procesos.
 
 Además hay tres revisiones a mano, y cada una deja su informe en `docs/informes/`:
 - la de robustez, de Miguel;
@@ -888,48 +1039,46 @@ Son de 7 a 8 páginas, en PDF.
 
 ## 13. Video del 20 de diciembre
 
-Esta es una propuesta mientras el profe confirma la duración, el contenido y dónde se sube.
+Es la presentación que pide el enunciado (punto 11.4): **15 minutos**, con hasta 15 diapositivas, la demo del programa, la comparación de resultados, las conclusiones y las lecciones aprendidas.
 
-1. Presentación del equipo y del proyecto (Luigi).
-2. Compilar con `./build.sh` y ver las pruebas en verde (Luigi).
-3. Cargar el Conjunto 1 y correr cada algoritmo. Cada quien narra el suyo:
-   - Miguel: FCFS y SJF.
-   - Guillermo: Round Robin.
-   - Andrés: Prioridades sin desalojo.
-   - Alfredo: Prioridades con desalojo.
-   - Luigi: SRTF.
-4. Comparar todos, con las barras y la conclusión (Alfredo).
-5. Cargar un CSV con errores: el programa avisa y no se cae (Miguel).
-6. Cómo verificamos: las hojas contra el simulador (Guillermo).
-7. Cierre y lecciones aprendidas (Andrés).
-
-- **Grabación:**
-  - La pantalla de Luigi, con OBS Studio (gratis) o con la Barra de juegos de Windows (Win + Alt + R).
-  - Las voces se graban en una videollamada, o cada uno manda su audio.
-- Andrés cronometra.
-
-## 14. Defensa en enero
-
-- **Formato del enunciado:** demo en vivo de 15 minutos y hasta 15 diapositivas, con comparación de resultados, conclusiones y lecciones aprendidas.
-- **Quién comparte pantalla:** Luigi, con Ubuntu y el programa listos.
-- **Plan B:** el video del 20.
-
-**Diapositivas propuestas:**
-1. Portada.
-2. Objetivo y alcance.
-3. Arquitectura.
-4. Reglas de simulación.
+**Diapositivas.** Se hacen el sábado 19 y se usan también en la defensa. Cada uno hace las suyas, y Alfredo y Luigi las arman:
+1. Portada (Alfredo).
+2. Objetivo y alcance (Luigi).
+3. Arquitectura (Luigi).
+4. Reglas de simulación (Miguel).
 5. FCFS y SJF (Miguel).
 6. SRTF (Luigi).
 7. Round Robin (Guillermo).
 8. Prioridades (Andrés y Alfredo).
 9. Métricas y conclusión automática (Alfredo).
 10. Validación de entradas (Miguel).
-11. Verificación a mano (Guillermo).
-12. Resultados de los 3 conjuntos.
+11. Verificación: las hojas a mano y `test_algoritmos` (Guillermo).
+12. Resultados de los 3 conjuntos (Guillermo).
 13. Pruebas y calidad (Andrés).
-14. Conclusiones.
-15. Lecciones aprendidas.
+14. Conclusiones (Alfredo).
+15. Lecciones aprendidas (Andrés, con lo que aporte cada uno).
+
+**Guion y tiempos.** Cada uno presenta su parte:
+
+| Parte | Diapositivas | Demo en el programa | Quién | Minutos |
+|---|---|---|---|---|
+| Apertura | 1 a 4 | Compilar con `./build.sh` y ver las pruebas en verde | Luigi y Miguel | 2 |
+| Algoritmos | 5 a 8 | Cargar el Conjunto 1 y correr cada algoritmo | Cada uno el suyo | 5 |
+| Métricas y comparación | 9 | Comparar todos: tabla, barras y conclusión | Alfredo | 2 |
+| Validación | 10 | Cargar un CSV con errores: avisa y no se cae | Miguel | 1 |
+| Verificación y pruebas | 11 a 13 | La revisión automática en GitHub | Guillermo y Andrés | 3 |
+| Cierre | 14 y 15 | — | Alfredo y Andrés | 2 |
+
+- **Grabación:**
+  - La pantalla de Luigi, con OBS Studio (gratis) o con la Barra de juegos de Windows (Win + Alt + R).
+  - Las voces se graban en una videollamada, o cada uno manda su audio.
+- **Ensayo:** el sábado se hace una grabación de prueba y Andrés la cronometra. Si pasa de 15 minutos, se acorta la demo, no las conclusiones.
+
+## 14. Defensa del 7 de enero
+
+- Es virtual. Luigi comparte pantalla, con Ubuntu y el programa listos.
+- Se usan las diapositivas del video (sección 13), y cada uno responde por su parte.
+- **Plan B:** si algo falla en vivo, se muestra el video.
 
 **Preguntas probables.** Cada uno prepara las de su parte.
 
@@ -945,6 +1094,7 @@ Esta es una propuesta mientras el profe confirma la duración, el contenido y d�
 | ¿Cómo saben que los resultados están bien? | Por las 18 hojas a mano, el ejemplo de clase, las pruebas automáticas y las pruebas de coherencia |
 | ¿Qué estructura de datos usa cada algoritmo? | `deque` en FCFS y RR; `priority_queue` en SJF, SRTF y Prioridades; `sort` para ordenar por llegada |
 | ¿Qué estados tiene un proceso? | Nuevo, Listo, Ejecutando y Terminado. No hay Bloqueado porque no simulamos entrada y salida |
+| ¿Qué hizo cada uno? | Cada uno muestra sus archivos y sus commits. En GitHub se ven en Insights → Contributors |
 
 ## 15. Si sobra tiempo
 
@@ -953,7 +1103,6 @@ Solo después de H1.
 1. **Reporte con gráficos:**
    - Es un archivo HTML con el Gantt y las barras dibujados en SVG, sin librerías, que se abre en el navegador.
    - Es barato y suma en visualización.
-   - Si el profe dice que las barras de la consola no cuentan como gráficos, pasa a ser obligatorio.
 2. **Modo directo:** `./build/linuc --csv archivo.csv --comparar` imprime la comparación sin menús. Sirve para el video y las capturas.
 3. **Interfaz Qt:** la del anteproyecto. Solo si sobra mucho tiempo, y no es probable.
 
@@ -961,24 +1110,11 @@ Solo después de H1.
 
 | Riesgo | Plan B |
 |---|---|
-| Ubuntu no se instala en alguna PC | Esa persona hace sus hojas y documentos y los sube desde la web. Luigi compila |
-| El motor no está el miércoles en la noche | Primero FCFS, SJF y RR, y el resto el viernes en la mañana |
+| Ubuntu no se instala en alguna PC | Esa persona escribe su código en cualquier editor y lo sube desde la web. La revisión automática lo compila y lo prueba |
+| El motor no está el jueves en la noche | Primero FCFS, SJF y RR, y el resto el viernes en la mañana |
 | La consola no está el viernes en la noche | Luigi y Alfredo la terminan juntos el sábado en la mañana |
+| Alguien no termina su parte de código el viernes | Se fusiona lo que tenga, si pasa la revisión automática. Lo que falte lo terminan Luigi o un compañero el sábado en la mañana, junto con el dueño |
 | Faltan hojas el viernes | Guillermo compara las que haya y el resto el sábado |
 | Una hoja y el simulador no coinciden | Dos personas rehacen el tramo con las reglas de la sección 3 y se corrige el que esté mal |
 | Se sube un dato personal por error | Avisarle a Luigi enseguida, para sacarlo también del historial |
 | Falla la demo en vivo en enero | Se muestra el video |
-
-## 17. Pendiente de confirmar con el profesor
-
-1. **Video:** ¿cuánto dura, qué tiene que mostrar, tienen que salir los cinco y dónde se sube?
-2. **Entrega del 20:** ¿qué se entrega exactamente y hasta qué hora? ¿Las diapositivas van ese día o en la defensa?
-3. **Defensa:** ¿qué día de enero?
-4. **Gráficos:** ¿las barras dibujadas con caracteres en la consola cuentan como «gráficos comparativos»?
-
-**Ya está confirmado:**
-- La entrega es el 20 de diciembre, con el video.
-- El parcial es el 17.
-- La defensa es en enero, virtual y con nuestras laptops.
-- En Prioridades basta con asignar la prioridad de cada proceso y elegir con o sin desalojo.
-- Con la misma prioridad no se desaloja.
