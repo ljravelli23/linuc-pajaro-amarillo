@@ -165,3 +165,31 @@ TEST(PrioridadSinDesalojo, Conjunto3) {
     EXPECT_EQ(inicio(r, "P4"), 12);  EXPECT_EQ(fin(r, "P4"), 14);
     EXPECT_EQ(inicio(r, "P5"), 16);  EXPECT_EQ(fin(r, "P5"), 17);
 }
+
+// --- Prioridades con desalojo ---
+
+TEST(PrioridadConDesalojo, Conjunto1) {
+    auto r = crearPlanificador(Algoritmo::PrioridadConDesalojo)->simular(conjunto1());
+    EXPECT_EQ(inicio(r, "P1"), 0);   EXPECT_EQ(fin(r, "P1"), 17);
+    EXPECT_EQ(inicio(r, "P2"), 1);   EXPECT_EQ(fin(r, "P2"), 5);
+    EXPECT_EQ(inicio(r, "P3"), 17);  EXPECT_EQ(fin(r, "P3"), 26);
+    EXPECT_EQ(inicio(r, "P4"), 5);   EXPECT_EQ(fin(r, "P4"), 10);
+}
+
+TEST(PrioridadConDesalojo, Conjunto2) {
+    auto r = crearPlanificador(Algoritmo::PrioridadConDesalojo)->simular(conjunto2());
+    EXPECT_EQ(inicio(r, "P1"), 0);   EXPECT_EQ(fin(r, "P1"), 14);
+    EXPECT_EQ(inicio(r, "P2"), 2);   EXPECT_EQ(fin(r, "P2"), 5);
+    EXPECT_EQ(inicio(r, "P3"), 18);  EXPECT_EQ(fin(r, "P3"), 24);
+    EXPECT_EQ(inicio(r, "P4"), 6);   EXPECT_EQ(fin(r, "P4"), 7);
+    EXPECT_EQ(inicio(r, "P5"), 14);  EXPECT_EQ(fin(r, "P5"), 18);
+}
+
+TEST(PrioridadConDesalojo, Conjunto3) {
+    auto r = crearPlanificador(Algoritmo::PrioridadConDesalojo)->simular(conjunto3());
+    EXPECT_EQ(inicio(r, "P1"), 0);   EXPECT_EQ(fin(r, "P1"), 14);
+    EXPECT_EQ(inicio(r, "P2"), 3);   EXPECT_EQ(fin(r, "P2"), 9);
+    EXPECT_EQ(inicio(r, "P3"), 1);   EXPECT_EQ(fin(r, "P3"), 3);
+    EXPECT_EQ(inicio(r, "P4"), 9);   EXPECT_EQ(fin(r, "P4"), 11);
+    EXPECT_EQ(inicio(r, "P5"), 16);  EXPECT_EQ(fin(r, "P5"), 17);
+}
