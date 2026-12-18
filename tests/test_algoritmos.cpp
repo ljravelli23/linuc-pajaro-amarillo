@@ -109,3 +109,31 @@ TEST(SJF, Conjunto3) {
     EXPECT_EQ(inicio(r, "P4"), 6);   EXPECT_EQ(fin(r, "P4"), 8);
     EXPECT_EQ(inicio(r, "P5"), 16);  EXPECT_EQ(fin(r, "P5"), 17);
 }
+
+// --- Round Robin q=2 ---
+
+TEST(RoundRobinQ2, Conjunto1) {
+    auto r = crearPlanificador(Algoritmo::RoundRobin, 2)->simular(conjunto1());
+    EXPECT_EQ(inicio(r, "P1"), 0);   EXPECT_EQ(fin(r, "P1"), 22);
+    EXPECT_EQ(inicio(r, "P2"), 2);   EXPECT_EQ(fin(r, "P2"), 12);
+    EXPECT_EQ(inicio(r, "P3"), 4);   EXPECT_EQ(fin(r, "P3"), 26);
+    EXPECT_EQ(inicio(r, "P4"), 8);   EXPECT_EQ(fin(r, "P4"), 23);
+}
+
+TEST(RoundRobinQ2, Conjunto2) {
+    auto r = crearPlanificador(Algoritmo::RoundRobin, 2)->simular(conjunto2());
+    EXPECT_EQ(inicio(r, "P1"), 0);   EXPECT_EQ(fin(r, "P1"), 24);
+    EXPECT_EQ(inicio(r, "P2"), 2);   EXPECT_EQ(fin(r, "P2"), 9);
+    EXPECT_EQ(inicio(r, "P3"), 6);   EXPECT_EQ(fin(r, "P3"), 22);
+    EXPECT_EQ(inicio(r, "P4"), 9);   EXPECT_EQ(fin(r, "P4"), 10);
+    EXPECT_EQ(inicio(r, "P5"), 12);  EXPECT_EQ(fin(r, "P5"), 20);
+}
+
+TEST(RoundRobinQ2, Conjunto3) {
+    auto r = crearPlanificador(Algoritmo::RoundRobin, 2)->simular(conjunto3());
+    EXPECT_EQ(inicio(r, "P1"), 0);   EXPECT_EQ(fin(r, "P1"), 8);
+    EXPECT_EQ(inicio(r, "P2"), 2);   EXPECT_EQ(fin(r, "P2"), 14);
+    EXPECT_EQ(inicio(r, "P3"), 4);   EXPECT_EQ(fin(r, "P3"), 6);
+    EXPECT_EQ(inicio(r, "P4"), 8);   EXPECT_EQ(fin(r, "P4"), 10);
+    EXPECT_EQ(inicio(r, "P5"), 16);  EXPECT_EQ(fin(r, "P5"), 17);
+}
