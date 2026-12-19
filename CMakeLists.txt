@@ -12,7 +12,7 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 add_compile_options(-Wall -Wextra -Wpedantic)
 
-# Lógica de la simulación: no depende de la consola, así se puede probar sola.
+# Lógica de la simulación: no depende de la interfaz, así se puede probar sola.
 add_library(linuc_core STATIC
   Core/process.cpp
   Core/scheduler.cpp
@@ -27,13 +27,22 @@ add_library(linuc_core STATIC
 )
 target_include_directories(linuc_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
-# El programa: la consola y el arranque.
-add_executable(linuc
-  main.cpp
-  UI/interface.cpp
-  UI/results_display.cpp
-)
-target_link_libraries(linuc PRIVATE linuc_core)
+# El programa: la interfaz gráfica con Qt 6 y el arranque.
+# Si Qt no está instalado, se compilan igual la biblioteca y las pruebas,
+# para que todos puedan correr ./build.sh.
+find_package(Qt6 QUIET COMPONENTS Widgets)
+if(Qt6_FOUND AND TARGET Qt6::Widgets)
+  add_executable(linuc
+    main.cpp
+    UI/interface.cpp
+    UI/results_display.cpp
+  )
+  target_link_libraries(linuc PRIVATE linuc_core Qt6::Widgets)
+else()
+  message(WARNING
+    "No se encontró Qt 6: se compilan la biblioteca y las pruebas, pero no el programa linuc. "
+    "Para la interfaz: sudo apt install -y qt6-base-dev libgl1-mesa-dev")
+endif()
 
 # Las pruebas. ./build.sh --sin-pruebas las apaga.
 option(LINUC_PRUEBAS "Compilar las pruebas" ON)
