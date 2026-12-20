@@ -35,4 +35,4 @@ Se renderizaron y revisaron las capturas reales de `VentanaPrincipal` guardadas 
 - **Prevención de pérdida de datos:** un archivo CSV con errores nunca borra ni altera la tabla ya cargada.
 - **Prevención de exportación vacía:** los botones `Exportar CSV…` en las pestañas 2 y 3 permanecen deshabilitados hasta que exista una simulación o comparación ejecutada.
 - **Privacidad en pantalla:** la barra de estado y el título de carga muestran únicamente el nombre base del archivo (por ejemplo `ejemplo_clase.csv`), evitando exponer rutas locales de usuario.
-- **Referencia de comprobación manual adicional:** los pasos interactivos de `docs/informes/lista_de_verificacion.md` quedan listos para la corrida interactiva final del equipo antes del video.
+- **Recorrido de la lista de verificación:** se ejecutaron los 32 puntos de `docs/informes/lista_de_verificacion.md` sobre la versión compilada, con eventos de ratón y teclado, y los 32 se cumplieron.
