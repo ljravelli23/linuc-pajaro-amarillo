@@ -17,7 +17,7 @@
 namespace {
 
 // La fila de un proceso. Si no está, la prueba falla.
-const MetricasProceso& filaDe(const std::vector<MetricasProceso>& filas, const std::string& id) {
+MetricasProceso filaDe(const std::vector<MetricasProceso>& filas, const std::string& id) {
     for (const MetricasProceso& m : filas) {
         if (m.id == id) return m;
     }
@@ -46,19 +46,19 @@ TEST(Metricas, PorProcesoEjemploDeClase) {
     const std::vector<MetricasProceso> filas = calcularPorProceso(ejemploDeClaseSrtf());
     ASSERT_EQ(filas.size(), 4u);
 
-    const MetricasProceso& p1 = filaDe(filas, "P1");
+    const MetricasProceso p1 = filaDe(filas, "P1");
     EXPECT_EQ(p1.inicio, 0);  EXPECT_EQ(p1.fin, 16);
     EXPECT_EQ(p1.retorno, 16); EXPECT_EQ(p1.espera, 9); EXPECT_EQ(p1.respuesta, 0);
 
-    const MetricasProceso& p2 = filaDe(filas, "P2");
+    const MetricasProceso p2 = filaDe(filas, "P2");
     EXPECT_EQ(p2.inicio, 2);  EXPECT_EQ(p2.fin, 7);
     EXPECT_EQ(p2.retorno, 5);  EXPECT_EQ(p2.espera, 1); EXPECT_EQ(p2.respuesta, 0);
 
-    const MetricasProceso& p3 = filaDe(filas, "P3");
+    const MetricasProceso p3 = filaDe(filas, "P3");
     EXPECT_EQ(p3.inicio, 4);  EXPECT_EQ(p3.fin, 5);
     EXPECT_EQ(p3.retorno, 1);  EXPECT_EQ(p3.espera, 0); EXPECT_EQ(p3.respuesta, 0);
 
-    const MetricasProceso& p4 = filaDe(filas, "P4");
+    const MetricasProceso p4 = filaDe(filas, "P4");
     EXPECT_EQ(p4.inicio, 7);  EXPECT_EQ(p4.fin, 11);
     EXPECT_EQ(p4.retorno, 6);  EXPECT_EQ(p4.espera, 2); EXPECT_EQ(p4.respuesta, 2);
 }
