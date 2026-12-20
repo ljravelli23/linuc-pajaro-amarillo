@@ -80,4 +80,4 @@ docs/       plan de acción, anteproyecto, cálculos a mano, informes, manual y 
 - [Catálogo de casos CSV](tests/CATALOGO_CASOS.md)
 - [Informes de pruebas](docs/informes/)
 - [Manual de usuario](docs/manual/Manual_de_usuario.pdf)
-- [Presentación y guion](docs/presentacion/)
+- [Presentación](docs/presentacion/)
