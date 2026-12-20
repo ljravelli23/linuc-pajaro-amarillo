@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Presentación · LinUC Pájaro Amarillo</title>
+<style>
+  @page {
+    size: 13.333in 7.5in;
+    margin: 0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b192c;
+    font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    color: #1e293b;
+  }
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    padding: 0.55in 0.72in 0.65in 0.72in;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+  }
+  .slide:last-child { page-break-after: auto; }
+  .slide.dark {
+    background: linear-gradient(135deg, #0f2744 0%, #163a63 62%, #0c1f36 100%);
+    color: #f8fafc;
+  }
+  .slide::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #0f2744 0%, #2c6eb5 65%, #e6b800 100%);
+  }
+  .slide.dark::before {
+    background: #e6b800;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 22px;
+  }
+  .header h2 {
+    margin: 0;
+    font-size: 27pt;
+    color: #0f2744;
+    letter-spacing: -0.3px;
+  }
+  .pill {
+    background: #fef9c3;
+    color: #854d0e;
+    border: 1px solid #fde047;
+    font-size: 10.5pt;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .footer {
+    position: absolute;
+    left: 0.72in;
+    right: 0.72in;
+    bottom: 0.24in;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10pt;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 6px;
+  }
+  .slide.dark .footer {
+    color: #94a3b8;
+    border-top-color: rgba(255,255,255,0.16);
+  }
+  .cols {
+    display: flex;
+    gap: 28px;
+    flex: 1;
+    align-items: stretch;
+  }
+  .col { flex: 1; display: flex; flex-direction: column; }
+  .col-wide { flex: 1.35; display: flex; flex-direction: column; }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #0f2744;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+  }
+  .card.gold { border-top-color: #e6b800; }
+  .card.blue { border-top-color: #2c6eb5; }
+  .card.green { border-top-color: #16a34a; background: #f0fdf4; border-color: #bbf7d0; }
+  .card h3 {
+    margin: 0 0 8px 0;
+    font-size: 16pt;
+    color: #0f2744;
+  }
+  p, li { font-size: 14pt; line-height: 1.42; }
+  ul { margin: 6px 0; padding-left: 22px; }
+  li { margin: 5px 0; }
+  code {
+    font-family: "DejaVu Sans Mono", Consolas, monospace;
+    background: #e2e8f0;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12pt;
+    color: #0f2744;
+  }
+  table.t {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.2pt;
+    margin-top: 6px;
+  }
+  table.t th {
+    background: #0f2744;
+    color: #ffffff;
+    padding: 8px 10px;
+    text-align: left;
+  }
+  table.t td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  table.t tr:nth-child(even) td { background: #f8fafc; }
+  table.t tr.hl td { background: #dcfce7; font-weight: 700; color: #14532d; }
+  .num { text-align: right; }
+  .kpis {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    flex: 1;
+    background: #0f2744;
+    color: #ffffff;
+    border-bottom: 5px solid #e6b800;
+    border-radius: 8px;
+    padding: 16px 14px;
+    text-align: center;
+  }
+  .kpi strong { display: block; font-size: 32pt; color: #fde047; line-height: 1.05; }
+  .kpi span { font-size: 12pt; color: #e2e8f0; }
+  .shot {
+    max-width: 100%;
+    max-height: 4.55in;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(15,39,68,0.14);
+    align-self: center;
+  }
+  .gantt-mini {
+    display: flex;
+    width: 100%;
+    height: 48px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #94a3b8;
+    margin-top: 8px;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 12pt;
+  }
+  .gantt-mini div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid rgba(255,255,255,0.4);
+  }
+  .ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5pt;
+    color: #475569;
+    margin-top: 4px;
+    font-family: "DejaVu Sans Mono", Consolas, monospace;
+  }
+  .arch-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    justify-content: center;
+  }
+  .arch-layer {
+    border-radius: 10px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .arch-layer strong.lbl {
+    width: 155px;
+    font-size: 13.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .arch-nodes { display: flex; gap: 12px; flex: 1; flex-wrap: wrap; }
+  .arch-node {
+    flex: 1;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 11.8pt;
+    text-align: center;
+    font-weight: 600;
+    color: #0f2744;
+  }
+  /* Navegación solo en pantalla */
+  @media screen {
+    body { padding: 20px 0; }
+    .slide { margin-bottom: 24px; box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
+    body.present-mode { padding: 0; overflow: hidden; }
+    body.present-mode .slide { display: none; margin: 0; }
+    body.present-mode .slide.active { display: flex; }
+  }
+  .nav-hint {
+    position: fixed; bottom: 10px; right: 16px;
+    background: rgba(15,39,68,0.85); color: #f8fafc;
+    padding: 5px 11px; border-radius: 6px; font-size: 10pt;
+  }
+  @media print { .nav-hint { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: PORTADA (Alfredo) -->
+<section class="slide dark active" style="justify-content: center;">
+  <div style="margin-top: -12px;">
+    <span style="background:#e6b800;color:#0f2744;padding:6px 18px;border-radius:999px;font-weight:800;font-size:12pt;letter-spacing:0.6px;text-transform:uppercase;">Sistemas Operativos · NRC 15784 · UCAB</span>
+    <h1 style="font-size:52pt;margin:24px 0 12px 0;line-height:1.05;color:#ffffff;">LinUC Pájaro Amarillo</h1>
+    <p style="font-size:21pt;color:#cbd5e1;margin:0 0 30px 0;max-width:9.5in;">Simulador de algoritmos de planificación de CPU con interfaz gráfica en Qt 6, validación CSV y verificación automática</p>
+    <div style="width:120px;height:6px;background:#e6b800;border-radius:3px;margin-bottom:32px;"></div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <div style="background:rgba(255,255,255,0.09);padding:10px 18px;border-radius:8px;font-size:13pt;"><strong>Luigi Ravelli</strong> · Director de Orquesta</div>
+      <div style="background:rgba(255,255,255,0.09);padding:10px 18px;border-radius:8px;font-size:13pt;"><strong>Alfredo Gruber</strong> · Interfaz y Métricas</div>
+      <div style="background:rgba(255,255,255,0.09);padding:10px 18px;border-radius:8px;font-size:13pt;"><strong>Guillermo Salas</strong> · Algoritmos</div>
+      <div style="background:rgba(255,255,255,0.09);padding:10px 18px;border-radius:8px;font-size:13pt;"><strong>Miguel Delgado</strong> · CSV y Pruebas</div>
+      <div style="background:rgba(255,255,255,0.09);padding:10px 18px;border-radius:8px;font-size:13pt;"><strong>Andrés Rosas</strong> · Calidad y Ensayos</div>
+    </div>
+    <p style="color:#94a3b8;font-size:13pt;margin-top:24px;">Profesor: Ing. Gustavo Lara Jr. · Equipo 5 · Diciembre 2026</p>
+  </div>
+  <div class="footer"><span>Alfredo Gruber</span><span>1 / 15</span></div>
+</section>
+
+<!-- SLIDE 2: OBJETIVO Y ALCANCE (Luigi) -->
+<section class="slide">
+  <div class="header"><h2>Objetivo y alcance</h2><span class="pill">Apertura · 2 min</span></div>
+  <div class="kpis">
+    <div class="kpi"><strong>5</strong><span>Algoritmos (6 modos)</span></div>
+    <div class="kpi"><strong>8</strong><span>Métricas reportadas</span></div>
+    <div class="kpi"><strong>Qt 6</strong><span>Interfaz de 4 pestañas</span></div>
+    <div class="kpi"><strong>42/42</strong><span>Pruebas GoogleTest</span></div>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="card">
+        <h3>Objetivo general</h3>
+        <p>Construir un simulador confiable e interactivo en <strong>C++17 sobre Ubuntu 24.04</strong> que permita analizar y comparar algoritmos clásicos de planificación de CPU, verificando los resultados contra cálculos manuales.</p>
+      </div>
+      <div class="card gold">
+        <h3>Entradas soportadas</h3>
+        <ul>
+          <li>Conjuntos predefinidos 1, 2, 3 y ejemplo de clase.</li>
+          <li>Procesos creados/editados en tabla editable.</li>
+          <li>Generador aleatorio reproducible por semilla.</li>
+          <li>Archivos <strong>CSV</strong> (<code>,</code> o <code>;</code>, UTF-8 BOM y CRLF).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card blue">
+        <h3>Salidas y valor agregado</h3>
+        <ul>
+          <li>Diagrama de Gantt con colores consistentes y bloque <code>ociosa</code>.</li>
+          <li>Tabla por proceso, promedios, throughput y uso de CPU.</li>
+          <li>Bitácora paso a paso como en clase.</li>
+          <li>Comparación de 8 configuraciones con barras y conclusión automática.</li>
+          <li>Guardado y exportación de resultados a CSV.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Luigi Ravelli · LinUC Pájaro Amarillo</span><span>2 / 15</span></div>
+</section>
+
+<!-- SLIDE 3: ARQUITECTURA (Luigi) -->
+<section class="slide">
+  <div class="header"><h2>Arquitectura modular</h2><span class="pill">C++17 · CMake · Qt 6</span></div>
+  <p style="margin-top:-8px;">La lógica vive en la biblioteca estática <code>linuc_core</code>, completamente separada de la interfaz gráfica para poder probarse sola con GoogleTest.</p>
+  <div class="arch-box">
+    <div class="arch-layer" style="background:#fef9c3;border:2px solid #eab308;">
+      <strong class="lbl" style="color:#854d0e;">Capa UI (Qt 6)</strong>
+      <div class="arch-nodes">
+        <div class="arch-node">main.cpp<br><span style="font-weight:400;font-size:10.5pt;color:#475569;">Arranque y CLI</span></div>
+        <div class="arch-node">UI/interface<br><span style="font-weight:400;font-size:10.5pt;color:#475569;">4 pestañas y menús</span></div>
+        <div class="arch-node">UI/results_display<br><span style="font-weight:400;font-size:10.5pt;color:#475569;">Gantt, barras, tablas, bitácora</span></div>
+      </div>
+    </div>
+    <div class="arch-layer" style="background:#eff6ff;border:2px solid #2c6eb5;">
+      <strong class="lbl" style="color:#1e40af;">linuc_core</strong>
+      <div class="arch-nodes">
+        <div class="arch-node">Core/process<br><span style="font-weight:400;font-size:10.5pt;color:#475569;">Estados e idMenor()</span></div>
+        <div class="arch-node">Core/scheduler<br><span style="font-weight:400;font-size:10.5pt;color:#475569;">Motor tick a tick</span></div>
+        <div class="arch-node">Core/algorithms/*<br><span style="font-weight:400;font-size:10.5pt;color:#475569;">FCFS, SJF, SRTF, RR, Prio.</span></div>
+        <div class="arch-node">Core/metrics<br><span style="font-weight:400;font-size:10.5pt;color:#475569;">Cálculos y conclusión</span></div>
+      </div>
+    </div>
+    <div class="arch-layer" style="background:#f1f5f9;border:2px solid #64748b;">
+      <strong class="lbl" style="color:#334155;">Utilidades</strong>
+      <div class="arch-nodes">
+        <div class="arch-node">Utils/file_handler<br><span style="font-weight:400;font-size:10.5pt;color:#475569;">CSV: cargar, validar, guardar, exportar</span></div>
+        <div class="arch-node">Utils/process_generator<br><span style="font-weight:400;font-size:10.5pt;color:#475569;">Conjuntos 1–3, clase y mt19937</span></div>
+      </div>
+    </div>
+    <div class="arch-layer" style="background:#f0fdf4;border:2px solid #16a34a;">
+      <strong class="lbl" style="color:#166534;">Pruebas (ctest)</strong>
+      <div class="arch-nodes">
+        <div class="arch-node">test_algoritmos (19)</div>
+        <div class="arch-node">test_coherencia (3)</div>
+        <div class="arch-node">test_metricas (12)</div>
+        <div class="arch-node">test_csv (8)</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Luigi Ravelli · LinUC Pájaro Amarillo</span><span>3 / 15</span></div>
+</section>
+
+<!-- SLIDE 4: REGLAS DE SIMULACIÓN (Miguel) -->
+<section class="slide">
+  <div class="header"><h2>Reglas de simulación</h2><span class="pill">Comunes al motor y hojas</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="card">
+        <h3>Supuestos base</h3>
+        <ul>
+          <li>Una sola CPU y tiempos enteros.</li>
+          <li>Costo de cambio de contexto igual a <strong>0</strong>.</li>
+          <li>Un proceso que llega en <em>t</em> puede usar la CPU desde <em>t</em>.</li>
+          <li><strong>Desempate:</strong> primero llegada; luego menor ID natural (<code>P2 &lt; P10</code>).</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h3>Estados del proceso</h3>
+        <p style="text-align:center;font-size:15pt;font-weight:700;color:#0f2744;margin:14px 0;">
+          Nuevo → Listo → Ejecutando → Terminado
+        </p>
+        <p style="font-size:12.5pt;color:#475569;margin:0;">Sin estado <em>Bloqueado</em> porque no se simulan operaciones de entrada y salida.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card blue">
+        <h3>Reglas de desalojo y quantum</h3>
+        <ul>
+          <li><strong>SRTF:</strong> desaloja solo si la ráfaga nueva es <em>estrictamente menor</em> al restante actual.</li>
+          <li><strong>Prioridades c/d:</strong> número menor = mayor prioridad; empate <strong>no</strong> desaloja.</li>
+          <li><strong>Round Robin:</strong> si llega un proceso justo al vencer el quantum, <strong>el que llega entra primero</strong> a la cola.</li>
+          <li>Si un proceso termina al vencer el quantum, no vuelve a la cola; si no hay listos, sigue con quantum nuevo.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Miguel Delgado · LinUC Pájaro Amarillo</span><span>4 / 15</span></div>
+</section>
+
+<!-- SLIDE 5: FCFS Y SJF (Miguel) -->
+<section class="slide">
+  <div class="header"><h2>FCFS y SJF (no apropiativos)</h2><span class="pill">Algoritmos · Demo C1</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="card">
+        <h3>FCFS (First-Come, First-Served)</h3>
+        <ul>
+          <li>Cola FIFO (<code>std::deque</code>) por orden de llegada.</li>
+          <li>Cada proceso usa la CPU hasta terminar (<code>TR = TE</code>).</li>
+          <li><strong>Desventaja:</strong> efecto convoy si llega primero un proceso largo.</li>
+        </ul>
+        <p style="margin-top:10px;font-weight:700;color:#0f2744;">Conjunto 1 · TE prom.: 8.75 u.t.</p>
+        <div class="gantt-mini">
+          <div style="width:30.8%;background:#2563eb;">P1 (8)</div>
+          <div style="width:15.4%;background:#dc2626;">P2 (4)</div>
+          <div style="width:34.6%;background:#16a34a;">P3 (9)</div>
+          <div style="width:19.2%;background:#9333ea;">P4 (5)</div>
+        </div>
+        <div class="ticks"><span>0</span><span>8</span><span>12</span><span>21</span><span>26</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card gold">
+        <h3>SJF (Shortest Job First)</h3>
+        <ul>
+          <li>Cola de prioridad (<code>std::priority_queue</code>) por (ráfaga, llegada, ID).</li>
+          <li>No interrumpe al proceso en CPU (<code>TR = TE</code>).</li>
+          <li>Reduce la espera promedio frente a FCFS, aunque puede causar inanición en ráfagas largas.</li>
+        </ul>
+        <p style="margin-top:10px;font-weight:700;color:#0f2744;">Conjunto 1 · TE prom.: 7.75 u.t.</p>
+        <div class="gantt-mini">
+          <div style="width:30.8%;background:#2563eb;">P1 (8)</div>
+          <div style="width:15.4%;background:#dc2626;">P2 (4)</div>
+          <div style="width:19.2%;background:#9333ea;">P4 (5)</div>
+          <div style="width:34.6%;background:#16a34a;">P3 (9)</div>
+        </div>
+        <div class="ticks"><span>0</span><span>8</span><span>12</span><span>17</span><span>26</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="padding:10px 18px;margin-bottom:0;">
+    <p style="margin:0;font-size:13pt;"><strong>Verificación:</strong> 6/6 hojas a mano entregadas en <code>docs/calculos/FCFS_y_SJF.pdf</code> y 6/6 pruebas exactas aprobadas en <code>test_algoritmos</code>.</p>
+  </div>
+  <div class="footer"><span>Miguel Delgado · LinUC Pájaro Amarillo</span><span>5 / 15</span></div>
+</section>
+
+<!-- SLIDE 6: SRTF (Luigi) -->
+<section class="slide">
+  <div class="header"><h2>SRTF (SJF expropiativo)</h2><span class="pill">Algoritmos · Demo C1</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="card">
+        <h3>Cómo funciona</h3>
+        <ul>
+          <li>Al llegar un proceso, compara su ráfaga con el <strong>restante</strong> del que está en CPU.</li>
+          <li>Si es <em>estrictamente menor</em>, desaloja al actual y este regresa a la cola con su restante.</li>
+          <li>Usa <code>priority_queue</code> ordenada por (restante, llegada, ID).</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h3>¿Por qué sirve <code>priority_queue</code>?</h3>
+        <p style="font-size:12.8pt;margin:0;">El único proceso cuyo restante disminuye es el que está en la CPU, y ese <strong>no</strong> se encuentra en la cola. Al ser desalojado vuelve a insertarse con su restante actualizado, preservando siempre el invariante del heap.</p>
+      </div>
+      <div class="card green" style="margin-bottom:0;">
+        <p style="margin:0;font-size:12.8pt;"><strong>Ejemplo de clase:</strong> TF = 16, 7, 5 y 11 · <strong>TE prom. = 3.00 u.t.</strong></p>
+      </div>
+    </div>
+    <div class="col-wide" style="justify-content:center;">
+      <img src="../manual/capturas/03_simular_srtf_c1.png" class="shot">
+      <p style="text-align:center;font-size:11pt;color:#475569;margin:8px 0 0 0;">Ventana Qt 6: SRTF sobre Conjunto 1 (TE prom. 6.50 u.t., uso de CPU 100.00 %).</p>
+    </div>
+  </div>
+  <div class="footer"><span>Luigi Ravelli · LinUC Pájaro Amarillo</span><span>6 / 15</span></div>
+</section>
+
+<!-- SLIDE 7: ROUND ROBIN (Guillermo) -->
+<section class="slide">
+  <div class="header"><h2>Round Robin (quantum configurable)</h2><span class="pill">Algoritmos · q = 2, 4, 6</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="card">
+        <h3>Equidad y respuesta rápida</h3>
+        <ul>
+          <li>Cola FIFO con turnos de hasta <em>q</em> unidades seguidas.</li>
+          <li>Evita la inanición: todos los procesos reciben CPU periódicamente.</li>
+          <li><strong><em>q</em> muy grande:</strong> se aproxima a FCFS.</li>
+          <li><strong><em>q</em> muy pequeño:</strong> excelente TR, pero muchos cambios de contexto (costo 0 en el modelo).</li>
+        </ul>
+      </div>
+      <div class="card blue" style="margin-bottom:0;">
+        <h3>Casos de borde cubiertos</h3>
+        <ul>
+          <li>Llegada en el mismo instante del vencimiento → entra antes a la cola.</li>
+          <li>Fin exacto al vencer <em>q</em> → termina sin reencolarse.</li>
+          <li>Cola vacía al vencer <em>q</em> → continúa con un nuevo quantum.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card gold">
+        <h3>Impacto del quantum (Conjunto 1)</h3>
+        <table class="t">
+          <thead><tr><th>Configuración</th><th class="num">TTR prom.</th><th class="num">TE prom.</th><th class="num">TR prom.</th></tr></thead>
+          <tbody>
+            <tr><td>RR (q = 2)</td><td class="num">19.25</td><td class="num">12.75</td><td class="num"><strong>2.00</strong></td></tr>
+            <tr><td>RR (q = 4)</td><td class="num">18.25</td><td class="num">11.75</td><td class="num">4.50</td></tr>
+            <tr><td>RR (q = 6)</td><td class="num">18.50</td><td class="num">12.00</td><td class="num">6.50</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5pt;color:#475569;margin-top:10px;">En el Conjunto 1, RR (q=2) logra la menor respuesta (2.00 u.t.) de los 8 modos, aunque eleva la espera frente a algoritmos basados en ráfaga o prioridad.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Guillermo Salas · LinUC Pájaro Amarillo</span><span>7 / 15</span></div>
+</section>
+
+<!-- SLIDE 8: PRIORIDADES (Andrés y Alfredo) -->
+<section class="slide">
+  <div class="header"><h2>Prioridades: sin y con desalojo</h2><span class="pill">Algoritmos · Menor = más alta</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="card">
+        <h3>Sin desalojo (Andrés)</h3>
+        <ul>
+          <li><code>priority_queue</code> por (prioridad, llegada, ID).</li>
+          <li>Solo decide cuando la CPU queda libre.</li>
+          <li>Cada proceso ejecuta continuo (<code>TR = TE</code>).</li>
+          <li><strong>Riesgo:</strong> inanición de baja prioridad (en sistemas reales se mitiga con envejecimiento).</li>
+        </ul>
+      </div>
+      <div class="card" style="background:#f8fafc;">
+        <p style="margin:0;font-size:13pt;"><strong>Conjunto 1 sin desalojo:</strong><br>P1 → P2 → P4 → P3 · TE prom. <strong>7.75 u.t.</strong></p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card gold">
+        <h3>Con desalojo (Alfredo)</h3>
+        <ul>
+          <li>Evalúa cada llegada nueva frente al proceso actual.</li>
+          <li>Desaloja únicamente si su prioridad es <strong>estrictamente menor</strong> (empate no desaloja).</li>
+          <li>En el Conjunto 1 coincide con SRTF: <code>P1(0–1), P2(1–5), P4(5–10), P1(10–17), P3(17–26)</code>.</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <p style="margin:0;font-size:13pt;"><strong>Conjunto 1 con desalojo:</strong><br>Empata en primer lugar con SRTF · TE prom. <strong>6.50 u.t.</strong></p>
+      </div>
+    </div>
+  </div>
+  <table class="t" style="margin-top:8px;">
+    <thead><tr><th>Variante</th><th class="num">TE prom. Conjunto 1</th><th class="num">TE prom. Conjunto 2</th><th class="num">TE prom. Conjunto 3</th><th class="num">TE prom. Clase</th></tr></thead>
+    <tbody>
+      <tr><td>Prioridades sin desalojo</td><td class="num">7.75</td><td class="num">7.00</td><td class="num">3.20</td><td class="num">4.75</td></tr>
+      <tr class="hl"><td>Prioridades con desalojo</td><td class="num">6.50</td><td class="num">4.80</td><td class="num">3.40</td><td class="num">4.75</td></tr>
+    </tbody>
+  </table>
+  <div class="footer"><span>Andrés Rosas y Alfredo Gruber · LinUC Pájaro Amarillo</span><span>8 / 15</span></div>
+</section>
+
+<!-- SLIDE 9: MÉTRICAS Y CONCLUSIÓN (Alfredo) -->
+<section class="slide">
+  <div class="header"><h2>Métricas y conclusión automática</h2><span class="pill">Comparación · Demo pestaña 3</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="card">
+        <h3>Fórmulas exactas (2 decimales)</h3>
+        <ul>
+          <li><code>TTR = TF − llegada</code></li>
+          <li><code>TE = TTR − ráfaga</code></li>
+          <li><code>TR = inicio − llegada</code></li>
+          <li><code>Throughput = n ÷ tiempo total</code></li>
+          <li><code>Uso CPU = (Σ ráfagas ÷ tiempo total) × 100</code></li>
+        </ul>
+      </div>
+      <div class="card gold" style="margin-bottom:0;">
+        <h3>Comparación sin errores de redondeo</h3>
+        <p style="font-size:12.8pt;margin:0;"><code>elegirMejor()</code> compara la <strong>suma entera de esperas</strong> (<code>sumaEspera</code>). Como <em>n</em> es igual en las 8 configuraciones, dos promedios iguales nunca se separan por coma flotante y los empates siempre nombran a todos.</p>
+      </div>
+    </div>
+    <div class="col-wide" style="justify-content:center;">
+      <img src="../manual/capturas/05_comparar_c1.png" class="shot">
+      <p style="text-align:center;font-size:11pt;color:#475569;margin:8px 0 0 0;">Pestaña 3 con Conjunto 1: empate detectado entre SRTF y Prioridades con desalojo (6.50 u.t.).</p>
+    </div>
+  </div>
+  <div class="footer"><span>Alfredo Gruber · LinUC Pájaro Amarillo</span><span>9 / 15</span></div>
+</section>
+
+<!-- SLIDE 10: VALIDACIÓN DE ENTRADAS CSV (Miguel) -->
+<section class="slide">
+  <div class="header"><h2>Validación de entradas CSV</h2><span class="pill">Robustez · Demo CSV inválido</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="card">
+        <h3>Formatos aceptados</h3>
+        <ul>
+          <li>Encabezado: <code>id,llegada,rafaga,prioridad</code>.</li>
+          <li>Coma <code>,</code> o punto y coma <code>;</code> (Excel en español).</li>
+          <li>Saltos Windows (<code>CRLF</code>), Unix (<code>LF</code>) y BOM UTF-8.</li>
+          <li>Espacios alrededor de los campos y líneas vacías.</li>
+        </ul>
+      </div>
+      <div class="card blue" style="margin-bottom:0;">
+        <h3>Protección ante errores</h3>
+        <ul>
+          <li>Valida enteros exactos con <code>std::from_chars</code>.</li>
+          <li>Rechaza ID vacíos/repetidos, llegada o prioridad &lt; 0, ráfaga ≤ 0, decimales y columnas faltantes o de más.</li>
+          <li>Lista <strong>todos los errores con línea y motivo</strong> y conserva intacta la tabla previa.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col" style="justify-content:center;align-items:center;">
+      <img src="../manual/capturas/02_carga_csv_error.png" style="max-width:100%;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 6px 18px rgba(15,39,68,0.14);">
+      <p style="text-align:center;font-size:11.5pt;color:#475569;margin-top:12px;">Salida real al abrir <code>tests/invalidos/multiples_errores.csv</code> (7 errores juntos).</p>
+    </div>
+  </div>
+  <div class="footer"><span>Miguel Delgado · LinUC Pájaro Amarillo</span><span>10 / 15</span></div>
+</section>
+
+<!-- SLIDE 11: VERIFICACIÓN (Guillermo) -->
+<section class="slide">
+  <div class="header"><h2>Verificación: hojas y test_algoritmos</h2><span class="pill">18 configuraciones + clase</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="card green">
+        <h3>0 discrepancias encontradas</h3>
+        <p style="font-size:13.5pt;margin:0;">Las <strong>18 configuraciones</strong> de <code>docs/calculos/resultados_esperados.md</code> más el <strong>ejemplo de clase</strong> coinciden exactamente en primer instante de CPU y TF con el simulador.</p>
+      </div>
+      <div class="card">
+        <h3>Ejemplo de clase (SRTF)</h3>
+        <table class="t">
+          <thead><tr><th>Proc.</th><th class="num">Inicio</th><th class="num">TF</th><th class="num">TTR</th><th class="num">TE</th><th class="num">TR</th></tr></thead>
+          <tbody>
+            <tr><td>P1</td><td class="num">0</td><td class="num">16</td><td class="num">16</td><td class="num">9</td><td class="num">0</td></tr>
+            <tr><td>P2</td><td class="num">2</td><td class="num">7</td><td class="num">5</td><td class="num">1</td><td class="num">0</td></tr>
+            <tr><td>P3</td><td class="num">4</td><td class="num">5</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td>P4</td><td class="num">7</td><td class="num">11</td><td class="num">6</td><td class="num">2</td><td class="num">2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card blue">
+        <h3>Cobertura de las 19 pruebas</h3>
+        <table class="t">
+          <thead><tr><th>Suite</th><th class="num">Casos</th><th>Conjuntos</th></tr></thead>
+          <tbody>
+            <tr><td>FCFS</td><td class="num">3</td><td>C1, C2, C3</td></tr>
+            <tr><td>SJF</td><td class="num">3</td><td>C1, C2, C3</td></tr>
+            <tr><td>Round Robin q=2</td><td class="num">3</td><td>C1, C2, C3</td></tr>
+            <tr><td>Prioridades sin desalojo</td><td class="num">3</td><td>C1, C2, C3</td></tr>
+            <tr><td>Prioridades con desalojo</td><td class="num">3</td><td>C1, C2, C3</td></tr>
+            <tr><td>SRTF</td><td class="num">4</td><td>C1, C2, C3 + Clase</td></tr>
+            <tr class="hl"><td>Total test_algoritmos</td><td class="num">19 / 19</td><td>Aprobadas</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Guillermo Salas · LinUC Pájaro Amarillo</span><span>11 / 15</span></div>
+</section>
+
+<!-- SLIDE 12: RESULTADOS DE LOS 3 CONJUNTOS (Guillermo) -->
+<section class="slide">
+  <div class="header"><h2>Resultados de los 3 conjuntos</h2><span class="pill">Comparativa real del simulador</span></div>
+  <div style="text-align:center;">
+    <img src="grafico_espera_promedio.png" style="max-width:100%;max-height:4.25in;border:1px solid #e2e8f0;border-radius:8px;">
+  </div>
+  <div class="kpis" style="margin-top:16px;margin-bottom:0;">
+    <div class="kpi" style="padding:10px;">
+      <strong style="font-size:20pt;">Empate · 6.50</strong>
+      <span>Conjunto 1: SRTF y Prio. c/d · CPU 100 %</span>
+    </div>
+    <div class="kpi" style="padding:10px;">
+      <strong style="font-size:20pt;">SRTF · 4.00</strong>
+      <span>Conjunto 2 · CPU 100 %</span>
+    </div>
+    <div class="kpi" style="padding:10px;">
+      <strong style="font-size:20pt;">SRTF · 2.20</strong>
+      <span>Conjunto 3 · CPU 88.24 % (2 u.t. ociosa)</span>
+    </div>
+  </div>
+  <div class="footer"><span>Guillermo Salas · LinUC Pájaro Amarillo</span><span>12 / 15</span></div>
+</section>
+
+<!-- SLIDE 13: PRUEBAS Y CALIDAD (Andrés) -->
+<section class="slide">
+  <div class="header"><h2>Pruebas y calidad</h2><span class="pill">GoogleTest · 42/42 aprobadas</span></div>
+  <div class="cols">
+    <div class="col">
+      <table class="t">
+        <thead><tr><th>Archivo de prueba</th><th class="num">Casos</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td><code>test_algoritmos.cpp</code></td><td class="num">19</td><td style="color:#15803d;font-weight:700;">19/19</td></tr>
+          <tr><td><code>test_coherencia.cpp</code></td><td class="num">3</td><td style="color:#15803d;font-weight:700;">3/3</td></tr>
+          <tr><td><code>test_metricas.cpp</code></td><td class="num">12</td><td style="color:#15803d;font-weight:700;">12/12</td></tr>
+          <tr><td><code>test_csv.cpp</code></td><td class="num">8</td><td style="color:#15803d;font-weight:700;">8/8</td></tr>
+          <tr class="hl"><td>Total (<code>ctest</code>)</td><td class="num">42</td><td>0.57 s · 0 warnings</td></tr>
+        </tbody>
+      </table>
+      <div class="card gold" style="margin-top:14px;margin-bottom:0;">
+        <h3>Regresión visual e informes</h3>
+        <p style="font-size:12.5pt;margin:0;">Verificadas las 7 capturas reales en WSLg / Qt 6, la compilación sin Qt 6 y los informes en <code>docs/informes/</code>.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card blue">
+        <h3>Reglas validadas en 200 conjuntos al azar</h3>
+        <ul>
+          <li>Todos los procesos terminan; ninguno inicia antes de llegar.</li>
+          <li>Bloques del Gantt contiguos, sin huecos ni solapes desde 0 al TF final.</li>
+          <li>Suma de bloques de cada proceso igual a su ráfaga.</li>
+          <li>CPU nunca ociosa si existen procesos listos.</li>
+          <li><code>TTR = TE + ráfaga</code> y <code>TR ≤ TE</code> (<code>TR = TE</code> en no apropiativos).</li>
+          <li>Determinismo por semilla en <code>generarAleatorios()</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Andrés Rosas · LinUC Pájaro Amarillo</span><span>13 / 15</span></div>
+</section>
+
+<!-- SLIDE 14: CONCLUSIONES (Alfredo) -->
+<section class="slide">
+  <div class="header"><h2>Conclusiones</h2><span class="pill">Cierre · 2 min</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="card green">
+        <h3>1. Desempeño de planificación</h3>
+        <p><strong>SRTF</strong> obtuvo la menor espera promedio en los 3 conjuntos y en el ejemplo de clase (empatado con Prioridades con desalojo en el Conjunto 1), confirmando el beneficio de priorizar el tiempo restante más corto.</p>
+      </div>
+      <div class="card blue">
+        <h3>2. Compromiso espera vs. respuesta</h3>
+        <p><strong>Round Robin (q=2)</strong> ofreció la mejor respuesta promedio en el Conjunto 1 (<code>2.00 u.t.</code>), demostrando por qué los sistemas interactivos equilibran equidad y latencia aunque aumente el tiempo de espera.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card gold">
+        <h3>3. Valor de las prioridades</h3>
+        <p>Los algoritmos con desalojo mejoraron frente a sus equivalentes no apropiativos cuando llegaron procesos urgentes o cortos tarde, aunque requieren controlar la inanición en escenarios reales.</p>
+      </div>
+      <div class="card">
+        <h3>4. Producto entregado</h3>
+        <p>Simulador modular en C++17 + Qt 6 con carga/exportación CSV robusta, compilación limpia sin advertencias, <strong>42/42 pruebas aprobadas</strong>, manual en PDF e informes de verificación.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Alfredo Gruber · LinUC Pájaro Amarillo</span><span>14 / 15</span></div>
+</section>
+
+<!-- SLIDE 15: LECCIONES APRENDIDAS (Andrés) -->
+<section class="slide dark">
+  <div class="header" style="border-bottom-color:rgba(255,255,255,0.2);">
+    <h2 style="color:#ffffff;">Lecciones aprendidas</h2>
+    <span class="pill">Equipo 5 · UCAB</span>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="card" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.16);border-top-color:#e6b800;">
+        <h3 style="color:#fde047;">Separar lógica e interfaz</h3>
+        <p style="color:#e2e8f0;font-size:13pt;">Aislar <code>linuc_core</code> permitió evolucionar hacia una interfaz gráfica Qt 6 sin reescribir algoritmos ni romper las pruebas unitarias.</p>
+      </div>
+      <div class="card" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.16);border-top-color:#60a5fa;">
+        <h3 style="color:#93c5fd;">Automatizar la verificación</h3>
+        <p style="color:#e2e8f0;font-size:13pt;">Combinar casos exactos (<code>test_algoritmos</code>) con invariantes aleatorios (<code>test_coherencia</code>) dio confianza inmediata al integrar cada rama.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.16);border-top-color:#4ade80;">
+        <h3 style="color:#86efac;">Definir contratos claros</h3>
+        <p style="color:#e2e8f0;font-size:13pt;">Acordar desde el inicio encabezados, reglas de desempate y formatos CSV evitó ambigüedades al trabajar los cinco integrantes en paralelo.</p>
+      </div>
+      <div class="card" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.16);border-top-color:#fbbf24;">
+        <h3 style="color:#fde68a;">Cuidar los detalles de borde</h3>
+        <p style="color:#e2e8f0;font-size:13pt;">Archivos de Excel con <code>;</code> y BOM, advertencias de GCC 13 y compilación sin Qt 6 demostraron la importancia de probar entornos reales.</p>
+      </div>
+    </div>
+  </div>
+  <p style="text-align:center;font-size:17pt;color:#fde047;margin:8px 0 0 0;font-weight:700;">¡Gracias! · Preguntas y demostración</p>
+  <div class="footer"><span>Andrés Rosas · Equipo 5 · LinUC Pájaro Amarillo</span><span>15 / 15</span></div>
+</section>
+
+<div class="nav-hint">Presentación: pulsa <b>F</b> para modo diapositiva · ← / → para navegar</div>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let idx = 0;
+  function show(n) {
+    idx = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'f' || e.key === 'F') {
+      document.body.classList.toggle('present-mode');
+      show(idx);
+    } else if (document.body.classList.contains('present-mode')) {
+      if (e.key === 'ArrowRight' || e.key === ' ') show(idx + 1);
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key === 'Escape') document.body.classList.remove('present-mode');
+    }
+  });
+</script>
+</body>
+</html>
