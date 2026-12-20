@@ -27,4 +27,9 @@ if [ "$pruebas" = ON ]; then
   ctest --test-dir build --output-on-failure --no-tests=ignore
 fi
 
-echo "Listo. El programa es build/linuc"
+if [ -f build/CMakeFiles/TargetDirectories.txt ] && grep -q '/linuc\.dir$' build/CMakeFiles/TargetDirectories.txt && [ -x build/linuc ]; then
+  echo "Listo. El programa es build/linuc"
+else
+  echo "Listo. Biblioteca y pruebas compiladas, pero no se generó build/linuc (falta Qt 6)."
+  echo "Para compilar la ventana: sudo apt install -y qt6-base-dev libgl1-mesa-dev"
+fi
