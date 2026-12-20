@@ -13,11 +13,13 @@
 
 #include "Core/metrics.h"
 #include "Core/process.h"
+#include "Core/scheduler.h"
 
 class QCheckBox;
 class QComboBox;
 class QLabel;
 class QPlainTextEdit;
+class QPushButton;
 class QSpinBox;
 class QTabWidget;
 class QTableWidget;
@@ -27,11 +29,11 @@ class VistaGantt;
 
 /**
  * La ventana del simulador. Tiene cuatro pestañas:
- *   1. Procesos: cargar los conjuntos 1, 2 y 3, el ejemplo de clase o procesos
- *      aleatorios, y ver, agregar, editar y borrar procesos.
- *   2. Simular un algoritmo: Gantt, tabla por proceso, resumen y bitácora.
- *   3. Comparar todos: las 8 configuraciones, las barras y la conclusión.
- *   4. Ayuda: las reglas y las fórmulas.
+ *   1. Procesos: abrir y guardar CSV, cargar los conjuntos 1, 2 y 3, el ejemplo
+ *      de clase o procesos aleatorios, y ver, agregar, editar y borrar procesos.
+ *   2. Simular un algoritmo: Gantt, tabla por proceso, resumen, bitácora y exportación CSV.
+ *   3. Comparar todos: las 8 configuraciones, las barras, la conclusión y exportación CSV.
+ *   4. Ayuda: las reglas, las fórmulas y el formato del CSV.
  */
 class VentanaPrincipal : public QMainWindow {
 public:
@@ -43,6 +45,13 @@ public:
      */
     void cargarProcesos(const std::vector<Proceso>& procesos, const QString& origen);
 
+    /**
+     * Carga y valida un archivo CSV de procesos. Si hay errores, conserva los
+     * procesos que ya estaban en la tabla y muestra todos los errores encontrados.
+     * @return true si el archivo se cargó sin errores.
+     */
+    bool cargarArchivoCSV(const QString& rutaArchivo, bool mostrarError = true);
+
 private:
     // Las pestañas.
     QWidget* pestanaProcesos();
@@ -51,6 +60,8 @@ private:
     QWidget* pestanaAyuda();
 
     // Pestaña 1.
+    void abrirCSV();
+    void guardarProcesosCSV();
     void cargarPredefinido();
     void crearAleatorios();
     void agregarProceso();
@@ -63,7 +74,9 @@ private:
     // Pestañas 2 y 3.
     void cambiarAlgoritmo();
     void simular();
+    void exportarSimulacionCSV();
     void comparar();
+    void exportarComparacionCSV();
     void redibujarBarras();
 
     QTabWidget* pestanas_ = nullptr;
@@ -86,11 +99,15 @@ private:
     QTableWidget* tablaResultado_ = nullptr;
     QLabel* resumen_ = nullptr;
     QPlainTextEdit* bitacora_ = nullptr;
+    QPushButton* botonExportarSimulacion_ = nullptr;
+    ResultadoSimulacion ultimoResultado_;
+    bool hayResultado_ = false;
 
     // Pestaña 3: comparar.
     QComboBox* comboMetrica_ = nullptr;
     QTableWidget* tablaComparacion_ = nullptr;
     VistaBarras* vistaBarras_ = nullptr;
     QLabel* conclusion_ = nullptr;
+    QPushButton* botonExportarComparacion_ = nullptr;
     std::vector<FilaComparacion> ultimaComparacion_;
 };

@@ -1,7 +1,7 @@
 /**
  * @file interface.cpp
  * @brief Ventana principal de la interfaz gráfica (Qt 6): cargar, simular y comparar.
- * @author Alfredo Gruber
+ * @author Alfredo Gruber y Luigi Ravelli
  * Proyecto LinUC Pájaro Amarillo · Sistemas Operativos (NRC 15784) · UCAB
  */
 #include "UI/interface.h"
@@ -14,6 +14,8 @@
 #include <QAction>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QFileDialog>
+#include <QFileInfo>
 #include <QFont>
 #include <QFontDatabase>
 #include <QFrame>
@@ -42,6 +44,7 @@
 
 #include "Core/scheduler.h"
 #include "UI/results_display.h"
+#include "Utils/file_handler.h"
 #include "Utils/process_generator.h"
 
 namespace {
@@ -78,14 +81,21 @@ const char* const kAyuda = R"(
 
 <h3>Cómo se usa</h3>
 <ol>
-  <li><b>Procesos:</b> carga el Conjunto 1, 2 o 3, el ejemplo de clase o procesos aleatorios
-      (la misma semilla da los mismos procesos). También puedes agregar, editar con doble clic
-      y borrar procesos.</li>
+  <li><b>Procesos:</b> abre un archivo CSV, carga el Conjunto 1, 2 o 3, el ejemplo de clase o
+      procesos aleatorios (la misma semilla da los mismos procesos). También puedes agregar, editar
+      con doble clic, borrar y guardar procesos en CSV.</li>
   <li><b>Simular un algoritmo:</b> elige el algoritmo (en Round Robin, el quantum) y pulsa
-      «Simular». Se ven el diagrama de Gantt, la tabla por proceso, el resumen y la bitácora.</li>
+      «Simular». Se ven el diagrama de Gantt, la tabla por proceso, el resumen y la bitácora, y
+      puedes exportar los resultados a CSV.</li>
   <li><b>Comparar todos:</b> corre las 8 configuraciones con los mismos procesos y muestra la
-      tabla, las barras y la conclusión del mejor algoritmo.</li>
+      tabla, las barras y la conclusión del mejor algoritmo, con opción de exportar a CSV.</li>
 </ol>
+
+<h3>Formato del archivo CSV</h3>
+<p>Encabezado: <code>id,llegada,rafaga,prioridad</code>. También se aceptan separador
+<code>;</code> (como guarda Excel en español), saltos de línea de Windows, BOM de UTF-8, espacios
+alrededor de los valores y líneas vacías. Si el archivo tiene errores, se muestran todos con su
+número de línea y se conservan los procesos que ya estaban cargados.</p>
 
 <h3>Reglas de la simulación</h3>
 <ul>
@@ -139,8 +149,20 @@ VentanaPrincipal::VentanaPrincipal(QWidget* padre) : QMainWindow(padre) {
     setCentralWidget(pestanas_);
 
     QMenu* archivo = menuBar()->addMenu("&Archivo");
+    QAction* abrir = archivo->addAction("&Abrir CSV…");
+    abrir->setShortcut(QKeySequence::Open);
+    QAction* guardar = archivo->addAction("&Guardar procesos como CSV…");
+    guardar->setShortcut(QKeySequence::Save);
+    archivo->addSeparator();
+    QAction* exportarSim = archivo->addAction("Exportar &simulación a CSV…");
+    QAction* exportarComp = archivo->addAction("Exportar &comparación a CSV…");
+    archivo->addSeparator();
     QAction* salir = archivo->addAction("&Salir");
     salir->setShortcut(QKeySequence::Quit);
+    connect(abrir, &QAction::triggered, this, [this] { abrirCSV(); });
+    connect(guardar, &QAction::triggered, this, [this] { guardarProcesosCSV(); });
+    connect(exportarSim, &QAction::triggered, this, [this] { exportarSimulacionCSV(); });
+    connect(exportarComp, &QAction::triggered, this, [this] { exportarComparacionCSV(); });
     connect(salir, &QAction::triggered, this, [this] { close(); });
 
     actualizarCargados();
@@ -163,30 +185,96 @@ void VentanaPrincipal::cargarProcesos(const std::vector<Proceso>& procesos, cons
     statusBar()->showMessage("Se cargaron " + QString::number(procesos.size()) + " procesos (" + origen + ").");
 }
 
+/**
+ * Lee y valida un CSV. Si hay errores, conserva los procesos que ya estaban
+ * cargados y muestra todos los errores con su número de línea.
+ */
+bool VentanaPrincipal::cargarArchivoCSV(const QString& rutaArchivo, bool mostrarError) {
+    const ResultadoCarga res = cargarCSV(rutaArchivo.toStdString());
+    if (!res.ok()) {
+        QStringList mensajes;
+        const int limite = std::min<int>(static_cast<int>(res.errores.size()), kErroresVisibles);
+        for (int i = 0; i < limite; ++i) {
+            mensajes << QString::fromStdString(res.errores[i].mensaje);
+        }
+        if (static_cast<int>(res.errores.size()) > kErroresVisibles) {
+            mensajes << QString("… y %1 errores más.")
+                            .arg(static_cast<int>(res.errores.size()) - kErroresVisibles);
+        }
+        statusBar()->showMessage("No se cargó el archivo CSV: se conservaron los procesos actuales.");
+        if (mostrarError) {
+            QMessageBox::warning(
+                this, "Error al cargar el CSV",
+                "No se cargó ningún proceso. Se conservan los que ya estaban en la tabla.\n\n" +
+                    mensajes.join(QChar('\n')));
+        }
+        return false;
+    }
+
+    const QString nombre = QFileInfo(rutaArchivo).fileName();
+    cargarProcesos(res.procesos, nombre.isEmpty() ? rutaArchivo : nombre);
+    return true;
+}
+
+/** Abre el diálogo para elegir un archivo CSV y cargarlo en la tabla. */
+void VentanaPrincipal::abrirCSV() {
+    const QString rutaArchivo = QFileDialog::getOpenFileName(
+        this, "Abrir archivo CSV de procesos", QString(),
+        "Archivos CSV (*.csv);;Todos los archivos (*)");
+    if (rutaArchivo.isEmpty()) return;
+    cargarArchivoCSV(rutaArchivo, true);
+}
+
+/** Valida la tabla actual y la guarda en un archivo CSV. */
+void VentanaPrincipal::guardarProcesosCSV() {
+    std::vector<Proceso> procesos;
+    if (!leerProcesos(procesos)) return;
+
+    const QString rutaArchivo = QFileDialog::getSaveFileName(
+        this, "Guardar procesos como CSV", "procesos.csv",
+        "Archivos CSV (*.csv);;Todos los archivos (*)");
+    if (rutaArchivo.isEmpty()) return;
+
+    std::string error;
+    if (!guardarCSV(rutaArchivo.toStdString(), procesos, &error)) {
+        QMessageBox::warning(this, "No se pudo guardar", QString::fromStdString(error));
+        return;
+    }
+    const QString nombre = QFileInfo(rutaArchivo).fileName();
+    statusBar()->showMessage("Procesos guardados en " + (nombre.isEmpty() ? rutaArchivo : nombre) + ".");
+}
+
 // ---------------------------------------------------------------------------
 // Pestaña 1: procesos
 
 /**
  * Arma la pestaña de procesos: los botones de carga, la tabla editable y los
- * botones para agregar, borrar y vaciar.
+ * botones para agregar, borrar, vaciar y guardar.
  */
 QWidget* VentanaPrincipal::pestanaProcesos() {
     auto* pagina = new QWidget;
     auto* capa = new QVBoxLayout(pagina);
 
     auto* grupoCargar = new QGroupBox("Cargar procesos");
-    auto* capaCargar = new QHBoxLayout(grupoCargar);
+    auto* capaGrupo = new QVBoxLayout(grupoCargar);
+
+    auto* filaPredefinidos = new QHBoxLayout;
     comboConjunto_ = new QComboBox;
     comboConjunto_->addItem("Conjunto 1 (enunciado)", 1);
     comboConjunto_->addItem("Conjunto 2 (enunciado)", 2);
     comboConjunto_->addItem("Conjunto 3 (nuestro)", 3);
     comboConjunto_->addItem("Ejemplo de clase", 0);
     auto* botonCargar = new QPushButton("Cargar");
-    capaCargar->addWidget(new QLabel("Conjunto:"));
-    capaCargar->addWidget(comboConjunto_);
-    capaCargar->addWidget(botonCargar);
-    capaCargar->addSpacing(30);
+    auto* botonAbrirCSV = new QPushButton("Abrir CSV…");
+    filaPredefinidos->addWidget(new QLabel("Conjunto:"));
+    filaPredefinidos->addWidget(comboConjunto_);
+    filaPredefinidos->addWidget(botonCargar);
+    filaPredefinidos->addSpacing(24);
+    filaPredefinidos->addWidget(botonAbrirCSV);
+    filaPredefinidos->addStretch();
+    capaGrupo->addLayout(filaPredefinidos);
 
+    auto* filaAleatorios = new QHBoxLayout;
     spinCantidad_ = new QSpinBox;
     spinCantidad_->setRange(1, 50);
     spinCantidad_->setValue(5);
@@ -194,12 +282,13 @@ QWidget* VentanaPrincipal::pestanaProcesos() {
     spinSemilla_->setRange(0, 999999);
     spinSemilla_->setValue(42);
     auto* botonAleatorios = new QPushButton("Generar aleatorios");
-    capaCargar->addWidget(new QLabel("Aleatorios:"));
-    capaCargar->addWidget(spinCantidad_);
-    capaCargar->addWidget(new QLabel("procesos, semilla"));
-    capaCargar->addWidget(spinSemilla_);
-    capaCargar->addWidget(botonAleatorios);
-    capaCargar->addStretch();
+    filaAleatorios->addWidget(new QLabel("Aleatorios:"));
+    filaAleatorios->addWidget(spinCantidad_);
+    filaAleatorios->addWidget(new QLabel("procesos, semilla"));
+    filaAleatorios->addWidget(spinSemilla_);
+    filaAleatorios->addWidget(botonAleatorios);
+    filaAleatorios->addStretch();
+    capaGrupo->addLayout(filaAleatorios);
     capa->addWidget(grupoCargar);
 
     etiquetaCargados_ = new QLabel;
@@ -220,23 +309,28 @@ QWidget* VentanaPrincipal::pestanaProcesos() {
     auto* botonAgregar = new QPushButton("Agregar proceso");
     auto* botonBorrar = new QPushButton("Borrar seleccionados");
     auto* botonVaciar = new QPushButton("Vaciar");
+    auto* botonGuardarCSV = new QPushButton("Guardar CSV…");
     capaBotones->addWidget(botonAgregar);
     capaBotones->addWidget(botonBorrar);
     capaBotones->addWidget(botonVaciar);
     capaBotones->addStretch();
+    capaBotones->addWidget(botonGuardarCSV);
     capa->addLayout(capaBotones);
 
     auto* nota = new QLabel(
         "Haz doble clic en una celda para editarla. La llegada y la prioridad son enteros desde 0, "
-        "y la ráfaga, un entero desde 1. La prioridad menor es la más alta.");
+        "y la ráfaga, un entero desde 1. La prioridad menor es la más alta. "
+        "También puedes abrir un CSV con encabezado id,llegada,rafaga,prioridad.");
     nota->setWordWrap(true);
     capa->addWidget(nota);
 
     connect(botonCargar, &QPushButton::clicked, this, [this] { cargarPredefinido(); });
+    connect(botonAbrirCSV, &QPushButton::clicked, this, [this] { abrirCSV(); });
     connect(botonAleatorios, &QPushButton::clicked, this, [this] { crearAleatorios(); });
     connect(botonAgregar, &QPushButton::clicked, this, [this] { agregarProceso(); });
     connect(botonBorrar, &QPushButton::clicked, this, [this] { borrarSeleccionados(); });
     connect(botonVaciar, &QPushButton::clicked, this, [this] { vaciarProcesos(); });
+    connect(botonGuardarCSV, &QPushButton::clicked, this, [this] { guardarProcesosCSV(); });
     connect(tablaProcesos_, &QTableWidget::itemChanged, this, [this] {
         origen_ = "editados a mano";
         actualizarCargados();
@@ -342,8 +436,8 @@ bool VentanaPrincipal::leerProcesos(std::vector<Proceso>& procesos) {
 
     const int filas = tablaProcesos_->rowCount();
     if (filas == 0) {
-        errores << "No hay procesos: carga un conjunto, genera procesos aleatorios o agrega procesos "
-                   "en la pestaña 1.";
+        errores << "No hay procesos: abre un CSV, carga un conjunto, genera procesos aleatorios "
+                   "o agrega procesos en la pestaña 1.";
     }
 
     auto texto = [this](int f, int c) {
@@ -430,6 +524,8 @@ QWidget* VentanaPrincipal::pestanaSimular() {
     casillaBitacora_ = new QCheckBox("Mostrar la bitácora");
     casillaBitacora_->setChecked(true);
     auto* botonSimular = new QPushButton("Simular");
+    botonExportarSimulacion_ = new QPushButton("Exportar CSV…");
+    botonExportarSimulacion_->setEnabled(false);
 
     controles->addWidget(new QLabel("Algoritmo:"));
     controles->addWidget(comboAlgoritmo_);
@@ -439,6 +535,7 @@ QWidget* VentanaPrincipal::pestanaSimular() {
     controles->addSpacing(16);
     controles->addWidget(casillaBitacora_);
     controles->addStretch();
+    controles->addWidget(botonExportarSimulacion_);
     controles->addWidget(botonSimular);
     capa->addLayout(controles);
 
@@ -473,6 +570,7 @@ QWidget* VentanaPrincipal::pestanaSimular() {
     connect(comboAlgoritmo_, &QComboBox::currentIndexChanged, this, [this] { cambiarAlgoritmo(); });
     connect(casillaBitacora_, &QCheckBox::toggled, bitacora_, &QWidget::setVisible);
     connect(botonSimular, &QPushButton::clicked, this, [this] { simular(); });
+    connect(botonExportarSimulacion_, &QPushButton::clicked, this, [this] { exportarSimulacionCSV(); });
     cambiarAlgoritmo();
     return pagina;
 }
@@ -507,10 +605,34 @@ void VentanaPrincipal::simular() {
         mostrarTablaProcesos(tablaResultado_, filas, s);
         mostrarResumen(resumen_, s);
         mostrarBitacora(bitacora_, r);
+        ultimoResultado_ = r;
+        hayResultado_ = true;
+        botonExportarSimulacion_->setEnabled(true);
         statusBar()->showMessage("Simulación lista: " + nombre + ".");
     } catch (const std::exception& e) {
         QMessageBox::warning(this, "No se pudo simular", QString::fromStdString(e.what()));
     }
+}
+
+/** Exporta a CSV el último resultado de simulación. */
+void VentanaPrincipal::exportarSimulacionCSV() {
+    if (!hayResultado_) {
+        QMessageBox::information(this, "Sin resultados",
+                                 "Primero ejecuta una simulación en la pestaña 2.");
+        return;
+    }
+    const QString rutaArchivo = QFileDialog::getSaveFileName(
+        this, "Exportar resultados de simulación", "simulacion.csv",
+        "Archivos CSV (*.csv);;Todos los archivos (*)");
+    if (rutaArchivo.isEmpty()) return;
+
+    std::string error;
+    if (!exportarResultados(rutaArchivo.toStdString(), ultimoResultado_, &error)) {
+        QMessageBox::warning(this, "No se pudo exportar", QString::fromStdString(error));
+        return;
+    }
+    const QString nombre = QFileInfo(rutaArchivo).fileName();
+    statusBar()->showMessage("Simulación exportada en " + (nombre.isEmpty() ? rutaArchivo : nombre) + ".");
 }
 
 // ---------------------------------------------------------------------------
@@ -530,7 +652,10 @@ QWidget* VentanaPrincipal::pestanaComparar() {
         "y Prioridades sin y con desalojo.");
     explicacion->setWordWrap(true);
     auto* botonComparar = new QPushButton("Comparar los 8");
+    botonExportarComparacion_ = new QPushButton("Exportar CSV…");
+    botonExportarComparacion_->setEnabled(false);
     controles->addWidget(explicacion, 1);
+    controles->addWidget(botonExportarComparacion_);
     controles->addWidget(botonComparar);
     capa->addLayout(controles);
 
@@ -562,6 +687,7 @@ QWidget* VentanaPrincipal::pestanaComparar() {
     capa->addStretch();
 
     connect(botonComparar, &QPushButton::clicked, this, [this] { comparar(); });
+    connect(botonExportarComparacion_, &QPushButton::clicked, this, [this] { exportarComparacionCSV(); });
     connect(comboMetrica_, &QComboBox::currentIndexChanged, this, [this] { redibujarBarras(); });
     return pagina;
 }
@@ -579,10 +705,33 @@ void VentanaPrincipal::comparar() {
         mostrarComparacion(tablaComparacion_, ultimaComparacion_, c);
         redibujarBarras();
         mostrarConclusion(conclusion_, c);
+        botonExportarComparacion_->setEnabled(!ultimaComparacion_.empty());
         statusBar()->showMessage("Comparación lista.");
     } catch (const std::exception& e) {
         QMessageBox::warning(this, "No se pudo comparar", QString::fromStdString(e.what()));
     }
+}
+
+/** Exporta a CSV la última tabla comparativa y su conclusión. */
+void VentanaPrincipal::exportarComparacionCSV() {
+    if (ultimaComparacion_.empty()) {
+        QMessageBox::information(this, "Sin comparación",
+                                 "Primero pulsa «Comparar los 8» en la pestaña 3.");
+        return;
+    }
+    const QString rutaArchivo = QFileDialog::getSaveFileName(
+        this, "Exportar comparación", "comparacion.csv",
+        "Archivos CSV (*.csv);;Todos los archivos (*)");
+    if (rutaArchivo.isEmpty()) return;
+
+    std::string error;
+    if (!exportarComparacion(rutaArchivo.toStdString(), ultimaComparacion_,
+                             elegirMejor(ultimaComparacion_), &error)) {
+        QMessageBox::warning(this, "No se pudo exportar", QString::fromStdString(error));
+        return;
+    }
+    const QString nombre = QFileInfo(rutaArchivo).fileName();
+    statusBar()->showMessage("Comparación exportada en " + (nombre.isEmpty() ? rutaArchivo : nombre) + ".");
 }
 
 /** Vuelve a dibujar las barras con la métrica elegida. */
